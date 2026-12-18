@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBAL SUCCESS 8 - FROM THNLX | Hệ thống học tiếng Anh lớp 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200/80 shadow-sm transition-all duration-300 -translate-x-full lg:translate-x-0 flex flex-col">
+        <div class="h-16 px-4 flex items-center justify-between border-b border-slate-100 shrink-0">
+            <a href="index.html" class="flex items-center gap-2.5 overflow-hidden">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
+                    GS8
+                </div>
+                <div class="sidebar-label truncate">
+                    <div class="font-bold text-sm text-slate-800 leading-tight">GLOBAL SUCCESS 8</div>
+                    <div class="text-[11px] font-semibold text-purple-600 tracking-wide">FROM THNLX</div>
+                </div>
+            </a>
+            <button onclick="toggleSidebarCollapse()" class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center text-slate-400 hover:text-purple-600 hover:bg-purple-50 transition" title="Thu gọn / Mở rộng menu">
+                <i class="fa-solid fa-bars-staggered text-sm"></i>
+            </button>
+            <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+
+        <nav id="sidebar-nav-container" class="flex-1 overflow-y-auto p-3"></nav>
+
+        <div class="p-3 border-t border-slate-100 shrink-0">
+            <div class="sidebar-label bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-3 border border-purple-100/70">
+                <div class="flex items-center gap-2 text-xs font-bold text-purple-800 mb-1">
+                    <i class="fa-solid fa-graduation-cap text-blue-600"></i> Học kỳ I – Lớp 8
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">6 Units • 6 Extra Practice • 2 Tests tổng hợp.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div id="main-wrapper" class="flex-1 lg:pl-72 transition-all duration-300 flex flex-col">
+        <!-- Top Mobile Header -->
+        <header class="lg:hidden sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 h-14 flex items-center justify-between">
+            <button onclick="toggleMobileSidebar(true)" class="p-2 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <span class="font-bold text-sm bg-gradient-to-r from-purple-700 to-blue-600 bg-clip-text text-transparent">GLOBAL SUCCESS 8 - FROM THNLX</span>
+            <div class="w-8"></div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Hero Banner -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-700 via-purple-600 to-blue-600 text-white p-7 sm:p-10 mb-10 shadow-lg shadow-purple-200/60">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold tracking-wide mb-4 border border-white/20">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i> CHƯƠNG TRÌNH TIẾNG ANH LỚP 8
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        GLOBAL SUCCESS 8 - FROM THNLX
+                    </h1>
+                    <p class="text-purple-100 text-sm sm:text-base leading-relaxed mb-6">
+                        Chào mừng các em đến với hệ thống học tập và luyện tập tiếng Anh lớp 8 tương tác. Tại đây, các em có thể ôn tập đầy đủ từ vựng, phát âm, ngữ pháp và thực hành bài tập có chấm điểm tự động theo từng Unit.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="units/unit1.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-purple-700 font-bold text-sm hover:bg-purple-50 transition shadow-md">
+                            <i class="fa-solid fa-play"></i> Bắt đầu ngay Unit 1
+                        </a>
+                        <div class="inline-flex items-center gap-4 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-medium">
+                            <span><strong class="text-white">6</strong> Units</span>
+                            <span class="opacity-40">|</span>
+                            <span><strong class="text-white">6</strong> Extra</span>
+                            <span class="opacity-40">|</span>
+                            <span><strong class="text-white">2</strong> Tests</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -right-10 -bottom-12 w-64 h-64 rounded-full bg-blue-400/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute right-12 -top-10 w-44 h-44 rounded-full bg-purple-300/20 blur-xl pointer-events-none"></div>
+            </section>
+
+            <!-- SECTION A: UNITS -->
+            <section class="mb-12">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Phần A</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-sm"><i class="fa-solid fa-book-open"></i></span>
+                            UNITS (Unit 1 – Unit 6)
+                        </h2>
+                    </div>
+                </div>
+                <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- SECTION B: EXTRA PRACTICE -->
+            <section class="mb-12">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Phần B</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm"><i class="fa-solid fa-layer-group"></i></span>
+                            EXTRA PRACTICE (Extra 1 – Extra 6)
+                        </h2>
+                    </div>
+                </div>
+                <div id="extras-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- SECTION C: TESTS -->
+            <section class="mb-8">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phần C</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-file-pen"></i></span>
+                            TESTS (Kiểm tra định kỳ)
+                        </h2>
+                    </div>
+                </div>
+                <div id="tests-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </section>
+        </main>
+
+        <footer class="border-t border-slate-200/80 bg-white py-5 px-4 text-center text-xs text-slate-500">
+            © 2026 <strong class="text-purple-700">GLOBAL SUCCESS 8 - FROM THNLX</strong> • Hệ thống học tập tiếng Anh lớp 8.
+        </footer>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script>
+        function renderCards() {
+            const renderCardItem = (item, theme) => {
+                const isReady = item.ready;
+                const badgeHTML = isReady
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Sẵn sàng</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200/70"><i class="fa-regular fa-clock text-[10px]"></i>Coming Soon</span>`;
+
+                const btnHTML = isReady
+                    ? `<a href="${item.path}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${theme.btnGrad} text-white font-semibold text-sm shadow-sm hover:opacity-95 transition">
+                        <span>Start Learning</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                       </a>`
+                    : `<button onclick="showComingSoonModal('${item.title}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 font-semibold text-sm hover:bg-slate-200/70 transition cursor-pointer">
+                        <span>Coming Soon</span> <i class="fa-solid fa-lock text-xs"></i>
+                       </button>`;
+
+                return `
+                    <div class="bg-white rounded-2xl p-6 border ${isReady ? theme.borderActive : 'border-slate-200/80'} shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold ${theme.tagBg} ${theme.tagText}">${item.title}</span>
+                                ${badgeHTML}
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">${item.topic}</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed mb-6">${item.desc}</p>
+                        </div>
+                        <div>${btnHTML}</div>
+                    </div>
+                `;
+            };
+
+            document.getElementById("units-grid").innerHTML = SYSTEM_DATA.units.map(u => renderCardItem(u, {
+                borderActive: "border-purple-200 ring-1 ring-purple-100",
+                tagBg: "bg-purple-100/80",
+                tagText: "text-purple-700",
+                btnGrad: "from-purple-600 to-blue-600"
+            })).join("");
+
+            document.getElementById("extras-grid").innerHTML = SYSTEM_DATA.extras.map(e => renderCardItem(e, {
+                borderActive: "border-blue-200 ring-1 ring-blue-100",
+                tagBg: "bg-blue-100/80",
+                tagText: "text-blue-700",
+                btnGrad: "from-blue-600 to-indigo-600"
+            })).join("");
+
+            document.getElementById("tests-grid").innerHTML = SYSTEM_DATA.tests.map(t => renderCardItem(t, {
+                borderActive: "border-indigo-200 ring-1 ring-indigo-100",
+                tagBg: "bg-indigo-100/80",
+                tagText: "text-indigo-700",
+                btnGrad: "from-purple-600 to-indigo-600"
+            })).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderSharedSidebar("home", "");
+            renderCards();
+        });
+    </script>
+</body>
+</html>
