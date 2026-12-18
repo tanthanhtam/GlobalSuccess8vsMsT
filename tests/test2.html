@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 2 (Unit 4 - Unit 6) | GLOBAL SUCCESS 8 - FROM THNLX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200/80 shadow-sm transition-all duration-300 -translate-x-full lg:translate-x-0 flex flex-col">
+        <div class="h-16 px-4 flex items-center justify-between border-b border-slate-100 shrink-0">
+            <a href="../index.html" class="flex items-center gap-2.5 overflow-hidden">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
+                    GS8
+                </div>
+                <div class="sidebar-label truncate">
+                    <div class="font-bold text-sm text-slate-800 leading-tight">GLOBAL SUCCESS 8</div>
+                    <div class="text-[11px] font-semibold text-purple-600 tracking-wide">FROM THNLX</div>
+                </div>
+            </a>
+            <button onclick="toggleSidebarCollapse()" class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center text-slate-400 hover:text-purple-600 hover:bg-purple-50 transition" title="Thu gọn / Mở rộng menu">
+                <i class="fa-solid fa-bars-staggered text-sm"></i>
+            </button>
+            <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+        <nav id="sidebar-nav-container" class="flex-1 overflow-y-auto p-3"></nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div id="main-wrapper" class="flex-1 lg:pl-72 transition-all duration-300 flex flex-col">
+        <!-- Mobile Header -->
+        <header class="lg:hidden sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 h-14 flex items-center justify-between">
+            <button onclick="toggleMobileSidebar(true)" class="p-2 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <span class="font-bold text-sm text-purple-700">TEST 2 (UNIT 4 – UNIT 6)</span>
+            <a href="../index.html" class="p-2 rounded-lg text-slate-600 hover:text-purple-600"><i class="fa-solid fa-house"></i></a>
+        </header>
+
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+            <!-- Breadcrumb & Header -->
+            <div class="mb-6">
+                <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                    <a href="../index.html" class="hover:text-purple-600 font-medium"><i class="fa-solid fa-house mr-1"></i>Home</a>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span>Tests</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span class="text-purple-700 font-semibold">Test 2</span>
+                </div>
+                <div class="gs8-hero-gradient rounded-2xl p-6 sm:p-8 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider mb-2">PROGRESS TEST • UNIT 4 – UNIT 6 • GLOBAL SUCCESS 8</span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold">TEST 2 (UNIT 4 – UNIT 6)</h1>
+                            <p class="text-purple-100 text-sm mt-1">Bài kiểm tra tổng hợp: Phát âm, Trọng âm, Từ vựng, Ngữ pháp, Sửa lỗi sai, Đọc hiểu và Viết câu</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold transition">
+                                <i class="fa-solid fa-arrow-left"></i> Trang chủ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Filter / Navigation Bar -->
+            <div class="gs8-card p-4 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Chọn phần bài tập trong Test 2 (11 bài tập):</div>
+                    <div class="flex flex-wrap gap-1.5 text-xs">
+                        <button onclick="selectExercise(0)" class="px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 font-semibold hover:bg-purple-100">Pronun & Stress</button>
+                        <button onclick="selectExercise(2)" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100">Vocab & Grammar</button>
+                        <button onclick="selectExercise(6)" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold hover:bg-emerald-100">Reading</button>
+                        <button onclick="selectExercise(9)" class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 font-semibold hover:bg-amber-100">Writing</button>
+                    </div>
+                </div>
+                <div id="practice-nav-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Workspace -->
+            <div id="practice-workspace" class="space-y-6"></div>
+        </main>
+
+        <footer class="border-t border-slate-200/80 bg-white py-5 px-4 text-center text-xs text-slate-500 mt-10">
+            © 2026 <strong class="text-purple-700">GLOBAL SUCCESS 8 - FROM THNLX</strong> • Test 2 (Unit 4 – Unit 6).
+        </footer>
+    </div>
+
+    <!-- Cấu hình hệ thống & Dữ liệu Test 2 -->
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/data-test2.js"></script>
+    <script>
+        function toggleGuide(guideId) {
+            const panel = document.getElementById(guideId);
+            if (!panel) return;
+            panel.classList.toggle("hidden");
+        }
+
+        function formatGuideText(rawGuide) {
+            if (!rawGuide) return "";
+            return rawGuide
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\r?\n/g, "<br>");
+        }
+
+        let activeExIndex = 0;
+        function renderPracticePills() {
+            if (typeof PRACTICE_EXERCISES === "undefined") return;
+            const container = document.getElementById("practice-nav-pills");
+            container.innerHTML = PRACTICE_EXERCISES.map((ex, idx) =>
+                '<button onclick="selectExercise(' + idx + ')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ' + (idx === activeExIndex ? 'bg-purple-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-purple-50 hover:text-purple-700') + '">' +
+                    ex.short +
+                '</button>'
+            ).join("");
+        }
+
+        function selectExercise(idx) {
+            activeExIndex = idx;
+            renderPracticePills();
+            renderActiveExercise();
+        }
+
+        function renderActiveExercise() {
+            if (typeof PRACTICE_EXERCISES === "undefined") return;
+            const ex = PRACTICE_EXERCISES[activeExIndex];
+            const ws = document.getElementById("practice-workspace");
+
+            const instructionHTML = ex.instruction
+                ? '<div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs sm:text-sm text-blue-900 font-medium mb-5">' + ex.instruction + '</div>'
+                : "";
+
+            const passageHTML = ex.passage
+                ? '<div class="p-4 sm:p-5 rounded-xl bg-purple-50/50 border border-purple-200/80 text-sm text-slate-700 leading-relaxed mb-5">' + ex.passage + '</div>'
+                : "";
+
+            const itemsHTML = ex.items.map((item, iIdx) => {
+                const guideId = "ex-guide-" + iIdx;
+                const guideBlock =
+                    '<div class="mt-2.5">' +
+                        '<button type="button" onclick="toggleGuide(\'' + guideId + '\')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200/80 text-xs font-semibold transition cursor-pointer">' +
+                            '<i class="fa-solid fa-lightbulb text-amber-500"></i> Hướng dẫn giải' +
+                        '</button>' +
+                        '<div id="' + guideId + '" class="hidden mt-2 p-3 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs text-slate-700 leading-relaxed">' +
+                            formatGuideText(item.guide || item.exp) +
+                        '</div>' +
+                    '</div>';
+
+                if (ex.type === "mcq") {
+                    return (
+                        '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40">' +
+                            '<div class="font-semibold text-sm text-slate-800 mb-3">' + item.q + '</div>' +
+                            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                                item.opts.map((o, oIdx) =>
+                                    '<label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-slate-200 hover:border-purple-400 cursor-pointer text-sm">' +
+                                        '<input type="radio" name="ex-mcq-' + iIdx + '" value="' + oIdx + '" class="accent-purple-600">' +
+                                        '<span>' + o + '</span>' +
+                                    '</label>'
+                                ).join("") +
+                            '</div>' +
+                            '<div id="ex-feedback-' + iIdx + '" class="hidden mt-3 text-xs p-2.5 rounded-lg"></div>' +
+                            guideBlock +
+                        '</div>'
+                    );
+                } else {
+                    return (
+                        '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40">' +
+                            '<div class="font-medium text-sm text-slate-800 mb-2.5">' + item.q + '</div>' +
+                            '<input type="text" id="ex-input-' + iIdx + '" placeholder="Nhập câu trả lời của bạn..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-purple-600">' +
+                            '<div id="ex-feedback-' + iIdx + '" class="hidden mt-2.5 text-xs p-2.5 rounded-lg"></div>' +
+                            guideBlock +
+                        '</div>'
+                    );
+                }
+            }).join("");
+
+            const prevBtn = activeExIndex > 0
+                ? '<button onclick="selectExercise(' + (activeExIndex - 1) + ')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-chevron-left mr-1"></i> Bài trước</button>'
+                : '<span></span>';
+
+            const nextBtn = activeExIndex < PRACTICE_EXERCISES.length - 1
+                ? '<button onclick="selectExercise(' + (activeExIndex + 1) + ')" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">Bài tiếp theo <i class="fa-solid fa-chevron-right ml-1"></i></button>'
+                : '<span></span>';
+
+            ws.innerHTML =
+                '<div class="gs8-card p-6">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">' +
+                        '<h3 class="text-base sm:text-lg font-bold text-slate-800">' + ex.title + '</h3>' +
+                        '<div class="flex gap-2 shrink-0">' +
+                            '<button onclick="gradeCurrentExercise()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold shadow-xs hover:opacity-95">' +
+                                '<i class="fa-solid fa-check-double mr-1"></i> Chấm điểm' +
+                            '</button>' +
+                            '<button onclick="renderActiveExercise()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">Làm lại</button>' +
+                        '</div>' +
+                    '</div>' +
+                    instructionHTML +
+                    passageHTML +
+                    '<div class="space-y-3.5">' + itemsHTML + '</div>' +
+                    '<div id="ex-total-score" class="hidden mt-6 p-4 rounded-xl bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 text-sm font-bold text-purple-900"></div>' +
+                    '<div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">' +
+                        prevBtn +
+                        nextBtn +
+                    '</div>' +
+                '</div>';
+        }
+
+        function normalizeText(str) {
+            return str.toLowerCase().trim().replace(/[.?!]+$/g, "").replace(/\s+/g, " ").replace(/’/g, "'");
+        }
+
+        function gradeCurrentExercise() {
+            const ex = PRACTICE_EXERCISES[activeExIndex];
+            let score = 0;
+
+            ex.items.forEach((item, iIdx) => {
+                const fb = document.getElementById("ex-feedback-" + iIdx);
+                fb.classList.remove("hidden", "feedback-correct", "feedback-wrong");
+                let isCorrect = false;
+
+                if (ex.type === "mcq") {
+                    const checked = document.querySelector('input[name="ex-mcq-' + iIdx + '"]:checked');
+                    if (checked && parseInt(checked.value, 10) === item.ans) isCorrect = true;
+                } else {
+                    const userVal = normalizeText(document.getElementById("ex-input-" + iIdx).value);
+                    isCorrect = item.ans.some(validAns => normalizeText(validAns) === userVal);
+                }
+
+                if (isCorrect) {
+                    score++;
+                    fb.classList.add("feedback-correct");
+                    fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Chính xác!</strong> ' + item.exp;
+                } else {
+                    const correctDisplay = ex.type === "mcq" ? item.opts[item.ans] : item.ans[0];
+                    fb.classList.add("feedback-wrong");
+                    fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Đáp án đúng:</strong> ' + correctDisplay + ' — <em>' + item.exp + '</em>';
+                }
+            });
+
+            const totalBox = document.getElementById("ex-total-score");
+            totalBox.classList.remove("hidden");
+            totalBox.innerHTML = 'Hoàn thành ' + ex.short + ': Bạn đạt <span class="text-blue-700 text-base">' + score + ' / ' + ex.items.length + '</span> điểm!';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof renderSharedSidebar === "function") {
+                renderSharedSidebar("test-2", "../");
+            }
+            renderPracticePills();
+            renderActiveExercise();
+        });
+    </script>
+</body>
+</html>
