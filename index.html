@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP CUỐI HỌC KỲ I – TIẾNG ANH 8 (GLOBAL SUCCESS)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .input-correct { border-color: #10b981 !important; background-color: #ecfdf5 !important; color: #065f46 !important; }
+        .input-incorrect { border-color: #ef4444 !important; background-color: #fef2f2 !important; color: #991b1b !important; }
+        .opt-correct { border-color: #10b981 !important; background-color: #ecfdf5 !important; color: #065f46 !important; }
+        .opt-incorrect { border-color: #ef4444 !important; background-color: #fef2f2 !important; color: #991b1b !important; }
+        u.pron-u { text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: #4f46e5; font-weight: 700; color: #312e81; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Global Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand / Home Trigger -->
+            <button onclick="navigateTo('index')" class="flex items-center gap-2.5 text-left group">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition-colors shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-base"></i>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="text-sm font-extrabold text-slate-900 leading-tight group-hover:text-brand-600 transition-colors">TIẾNG ANH 8 – GLOBAL SUCCESS</div>
+                    <div class="text-[11px] font-medium text-slate-500">Ôn tập &amp; Thi thử HKI • 5 Chuyên đề • 2 Đề thi thử</div>
+                </div>
+                <div class="sm:hidden text-sm font-extrabold text-slate-900">TA8 – Ôn tập HKI</div>
+            </button>
+
+            <!-- Quick Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-1" id="desktopNav"></nav>
+
+            <!-- Global Stats Pill -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200/80">
+                    <i class="fa-solid fa-trophy text-amber-500 text-xs"></i>
+                    <span class="text-xs font-bold text-slate-700">
+                        <span id="headerCorrect">0</span>/<span id="headerTotal">0</span> đúng
+                    </span>
+                </div>
+                <button onclick="openResetModal('all')" title="Xóa toàn bộ tiến độ" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                    <i class="fa-solid fa-trash-can text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App View Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+        <div id="appRoot"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Hệ thống ôn tập tương tác <strong>Tiếng Anh 8 (Global Success)</strong> – Bám sát Ma trận Cuối học kỳ I</span>
+            <span><i class="fa-solid fa-floppy-disk mr-1 text-emerald-600"></i> Tiến độ làm bài được tự động lưu trên trình duyệt</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMsg">Thông báo</span>
+        </div>
+    </div>
+
+    <!-- Custom Reset Modal -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4 mx-auto">
+                <i class="fa-solid fa-rotate-right"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 text-center" id="resetModalTitle">Làm lại bài tập?</h3>
+            <p class="text-sm text-slate-600 text-center mt-2" id="resetModalDesc">
+                Toàn bộ câu trả lời và điểm số trong phạm vi này sẽ bị xóa để bạn làm lại từ đầu.
+            </p>
+            <div class="flex items-center gap-3 mt-6">
+                <button onclick="closeResetModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">Hủy</button>
+                <button onclick="confirmReset()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // STORAGE & STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'ta8_hki_global_success_state_v1';
+
+    const state = {
+        view: 'index',         // 'index' | moduleId
+        subMode: 'theory',     // 'theory' | 'practice'
+        subTab: 'ALL',         // 'ALL' | sectionId
+        answers: {},           // { questionKey: value }
+        status: {},            // { questionKey: 'correct' | 'incorrect' }
+        hintsOpen: {},         // { questionKey: boolean }
+        allHintsOpen: {},      // { moduleId: boolean }
+        timers: { exam1: 2700, exam2: 3600 },
+        submittedExams: { exam1: false, exam2: false },
+        examFilter: { exam1: 'ALL', exam2: 'ALL' }
+    };
+
+    let activeTimerInterval = null;
+    let runningTimerId = null;
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                state.answers = parsed.answers || {};
+                state.status = parsed.status || {};
+                if (parsed.timers) state.timers = Object.assign({ exam1: 2700, exam2: 3600 }, parsed.timers);
+                if (parsed.submittedExams) state.submittedExams = Object.assign({ exam1: false, exam2: false }, parsed.submittedExams);
+            }
+        } catch (e) { console.warn('Could not load localStorage', e); }
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                answers: state.answers,
+                status: state.status,
+                timers: state.timers,
+                submittedExams: state.submittedExams
+            }));
+        } catch (e) { console.warn('Could not save localStorage', e); }
+    }
+
+    // =========================================================================
+    // TEXT NORMALIZATION & GRADING
+    // =========================================================================
+    function normalizeText(str) {
+        if (!str) return '';
+        return String(str)
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, ' ')
+            .replace(/\s+([,.?!;])/g, '$1')
+            .replace(/[’‘`]/g, "'")
+            .replace(/\bwon't\b/g, 'will not')
+            .replace(/\bdon't\b/g, 'do not')
+            .replace(/\bdoesn't\b/g, 'does not')
+            .replace(/\bdidn't\b/g, 'did not')
+            .replace(/\bcan't\b/g, 'cannot')
+            .replace(/\bisn't\b/g, 'is not')
+            .replace(/\baren't\b/g, 'are not')
+            .replace(/\bthey'll\b/g, 'they will')
+            .replace(/\bi'll\b/g, 'i will')
+            .replace(/\byou'll\b/g, 'you will')
+            .replace(/[.?!]+$/, '')
+            .trim();
+    }
+
+    function checkTextAnswer(userVal, acceptedList) {
+        const norm = normalizeText(userVal);
+        if (!norm) return false;
+        return acceptedList.some(ans => normalizeText(ans) === norm);
+    }
+
+    // =========================================================================
+    // COMPLETE DATA FOR ALL 5 MODULES
+    // =========================================================================
+    const MODULES = [
+        // ---------------------------------------------------------------------
+        // 1. COMMUNICATION (8 MCQ)
+        // ---------------------------------------------------------------------
+        {
+            id: 'comm',
+            shortTitle: 'Giao tiếp',
+            title: 'Giao tiếp & Phản hồi (Communication)',
+            subtitle: '8 câu trắc nghiệm • Bảng 4 nhóm tình huống & mẫu hội thoại Unit 1–6',
+            icon: 'fa-comments',
+            color: 'indigo',
+            badgeBg: 'bg-indigo-100 text-indigo-700',
+            accentBg: 'bg-indigo-600',
+            theoryHtml: `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-table text-indigo-600"></i> I. Bảng tổng hợp cấu trúc giao tiếp theo ma trận
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-indigo-50 text-indigo-900">
+                                        <th class="p-3 border border-indigo-100 font-bold">Nhóm tình huống</th>
+                                        <th class="p-3 border border-indigo-100 font-bold">Mẫu câu đưa ra (Prompt)</th>
+                                        <th class="p-3 border border-indigo-100 font-bold">Phản hồi đồng ý / Chấp nhận</th>
+                                        <th class="p-3 border border-indigo-100 font-bold">Phản hồi từ chối / Không chắc</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-700">
+                                    <tr>
+                                        <td class="p-3 border border-slate-200 font-semibold">1. Tình huống hằng ngày<br><span class="text-xs text-slate-500">(Everyday Interactions)</span></td>
+                                        <td class="p-3 border border-slate-200">• Greeting: 'Hello/Hi', 'How are you?'<br>• Compliment: 'What a nice costume!'<br>• Thanks: 'Thank you so much!'</td>
+                                        <td class="p-3 border border-slate-200">• 'Nice to meet you.' / 'Fine, thanks.'<br>• 'Thank you. I'm glad you like it.'<br>• 'You're welcome.' / 'Not at all.'</td>
+                                        <td class="p-3 border border-slate-200">• 'I'm fine, but a bit tired.'<br>• 'Oh, it's nothing special.'<br>• 'Don't mention it.'</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 border border-slate-200 font-semibold">2. Đưa ra lời khuyên<br><span class="text-xs text-slate-500">(Giving Advice)</span></td>
+                                        <td class="p-3 border border-slate-200">• 'You should / shouldn't + V...'<br>• 'If I were you, I would + V...'<br>• 'Why don't you + V...?'</td>
+                                        <td class="p-3 border border-slate-200">• 'That's a good idea.'<br>• 'Thanks, I'll do that.'<br>• 'Yes, you're right.'</td>
+                                        <td class="p-3 border border-slate-200">• 'I'm not sure that's a good idea.'<br>• 'I'd rather not.'<br>• 'I've tried that, but it didn't work.'</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 border border-slate-200 font-semibold">3. Yêu cầu / Nhờ vả<br><span class="text-xs text-slate-500">(Making Requests)</span></td>
+                                        <td class="p-3 border border-slate-200">• 'Can / Could you + V, please?'<br>• 'Would you mind + V-ing...?'<br>• 'Will you help me with...?'</td>
+                                        <td class="p-3 border border-slate-200">• 'Sure. / Of course.'<br>• 'No problem. / No, not at all.'<br>• 'I'd be glad to help.'</td>
+                                        <td class="p-3 border border-slate-200">• 'I'm sorry, I'm busy right now.'<br>• 'I'm afraid I can't.'<br>• 'I'd love to, but...'</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 border border-slate-200 font-semibold">4. Diễn đạt sự chắc chắn<br><span class="text-xs text-slate-500">(Expressing Certainty)</span></td>
+                                        <td class="p-3 border border-slate-200">• 'Are you sure about...?'<br>• 'Do you think that...?'<br>• 'Is it true that...?'</td>
+                                        <td class="p-3 border border-slate-200">• 'I'm 100% sure. / Definitely.'<br>• 'There's no doubt about it.'<br>• 'Yes, absolutely.'</td>
+                                        <td class="p-3 border border-slate-200">• 'I'm not really sure.'<br>• 'I doubt it.' / 'Maybe / Perhaps.'<br>• 'It depends.'</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-comment-dots text-indigo-600"></i> II. Các mẫu hội thoại trích từ Sách bài tập (Unit 1 – Unit 6)
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-indigo-700 mb-1.5">1. Chào hỏi & Giao lưu văn hóa (Unit 6)</div>
+                                <p>• <strong>Q:</strong> 'In the USA, how do people usually greet each other when they first meet?'<br><strong>A:</strong> 'They wave and say "Hello" or "Hi".'</p>
+                                <p class="mt-2">• <strong>Q:</strong> 'How do Italians get to know each other?'<br><strong>A:</strong> 'They often get to know each other over traditional meals like pasta and pizza.'</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-indigo-700 mb-1.5">2. Hỏi & Trả lời thông tin thực tế (Units 2, 4)</div>
+                                <p>• Giá cả: 'How much does this lamp cost?' → 'About $25.'</p>
+                                <p>• Địa danh: 'Where can we find the most beautiful terraced field?' → 'In Mu Cang Chai.'</p>
+                                <p>• Số lượng dân tộc: 'How many ethnic groups are there in Viet Nam?' → 'There are 54 ethnic groups.'</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-indigo-700 mb-1.5">3. Đưa ra lời khuyên & Nhận xét (Units 3, 5)</div>
+                                <p>• 'When attending religious ceremonies, you shouldn't wear shorts.' → 'Thanks for telling me. I'll change my clothes right away.'</p>
+                                <p class="mt-2">• 'I'm feeling very stressed about the upcoming exam.' → 'If I were you, I would make a study schedule and take short breaks.'</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="font-bold text-indigo-700 mb-1.5">4. Yêu cầu & Nhờ vả (Units 2, 4, 6)</div>
+                                <p>• 'Can you help me load the rice onto the cart, uncle?' → 'Sure, let me help you right now.'</p>
+                                <p class="mt-2">• 'Would you mind turning off the radio? I'm trying to concentrate.' → 'No, not at all. I'll turn it off immediately.'</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            sections: [
+                {
+                    id: 'comm_all',
+                    tabLabel: 'Ngân hàng câu hỏi (8)',
+                    title: 'III. Ngân hàng bài tập trắc nghiệm Giao tiếp & Phản hồi',
+                    questions: [
+                        {
+                            key: 'c1', type: 'mcq', num: 1, tag: 'Nhận biết • Chào hỏi',
+                            prompt: "Tom: 'In the USA, how do people usually greet each other when they first meet?'<br>Jerry: '_________________'",
+                            options: ["A. They wave and say 'Hello' or 'Hi'.", "B. They don't say anything.", "C. They eat dinner together immediately.", "D. They ask about monthly income."],
+                            answer: 0,
+                            hint: "Dịch: Tom hỏi cách người Mỹ thường chào nhau khi gặp lần đầu. Jerry đáp: 'Họ vẫy tay và nói Hello hoặc Hi'. Dấu hiệu: 'how do people usually greet...'."
+                        },
+                        {
+                            key: 'c2', type: 'mcq', num: 2, tag: 'Thông hiểu • Lời khuyên',
+                            prompt: "Lan: 'I have a big presentation tomorrow and I feel very nervous.'<br>Mai: '_________________'",
+                            options: ["A. Why don't you practice speaking in front of a mirror?", "B. You must stay up all night to study.", "C. Never mind, presentation is not important.", "D. I am sure you will fail."],
+                            answer: 0,
+                            hint: "Dịch: Lan lo lắng về bài thuyết trình ngày mai. Mai khuyên: 'Tại sao bạn không luyện nói trước gương?'. Cấu trúc lời khuyên: 'Why don't you + V...?'."
+                        },
+                        {
+                            key: 'c3', type: 'mcq', num: 3, tag: 'Thông hiểu • Yêu cầu/Nhờ vả',
+                            prompt: "Minh: 'Could you please show me the way to the nearest village temple?'<br>Local resident: '_________________'",
+                            options: ["A. Yes, I'd love to eat sticky rice.", "B. Sure. Just go straight and turn left at the communal house.", "C. No, I don't care.", "D. You are welcome."],
+                            answer: 1,
+                            hint: "Dịch: Minh hỏi đường đến đền trong làng. Người dân đáp: 'Chắc chắn rồi. Cứ đi thẳng và rẽ trái ở nhà cộng đồng'. 'Could you please + V...?' là lời nhờ vả lịch sự."
+                        },
+                        {
+                            key: 'c4', type: 'mcq', num: 4, tag: 'Nhận biết • Sự chắc chắn',
+                            prompt: "Hoa: 'Are you sure that the Kate Festival takes place at the beginning of October?'<br>Nam: '_________________'",
+                            options: ["A. No, I dislike traditional festivals.", "B. Yes, definitely. It's held annually in Ninh Thuan.", "C. Thank you for inviting me.", "D. It is very cheap."],
+                            answer: 1,
+                            hint: "Dịch: Hoa hỏi Nam có chắc lễ hội Kate diễn ra đầu tháng 10 không. Nam đáp: 'Có, chắc chắn rồi. Nó được tổ chức hàng năm ở Ninh Thuận'."
+                        },
+                        {
+                            key: 'c5', type: 'mcq', num: 5, tag: 'Thông hiểu • Lời khuyên văn hóa',
+                            prompt: "Tourist: 'Should I take off my shoes before entering a Thai stilt house?'<br>Guide: '_________________'",
+                            options: ["A. Yes, you should. It's a sign of respect to the host.", "B. No, you can wear dirty boots inside.", "C. You don't need to visit stilt houses.", "D. It doesn't matter at all."],
+                            answer: 0,
+                            hint: "Dịch: Khách hỏi có nên cởi giày trước khi vào nhà sàn người Thái không. Hướng dẫn viên đáp: 'Có, bạn nên cởi. Đó là thể hiện sự tôn trọng chủ nhà'."
+                        },
+                        {
+                            key: 'c6', type: 'mcq', num: 6, tag: 'Thông hiểu • Yêu cầu lịch sự',
+                            prompt: "An: 'Would you mind turning down the TV volume? My sister is sleeping.'<br>Binh: '_________________'",
+                            options: ["A. No, not at all. I'll turn it down right now.", "B. Yes, I would mind turning it up.", "C. You're welcome.", "D. I don't like watching TV."],
+                            answer: 0,
+                            hint: "Cấu trúc 'Would you mind + V-ing...?' (Bạn có phiền... không?). Khi đồng ý giúp đỡ, ta trả lời 'No, not at all' (Không phiền chút nào)."
+                        },
+                        {
+                            key: 'c7', type: 'mcq', num: 7, tag: 'Nhận biết • Đáp lại lời khen',
+                            prompt: "Mai: 'What a beautiful Ao Dai you are wearing today, Mary!'<br>Mary: '_________________'",
+                            options: ["A. Thank you. I'm glad you like it.", "B. Yes, it's very expensive.", "C. You're wrong.", "D. I bought it yesterday."],
+                            answer: 0,
+                            hint: "Lời khen 'What a + adj + N!'. Đáp lại lời khen lịch sự bằng 'Thank you. I'm glad you like it.'"
+                        },
+                        {
+                            key: 'c8', type: 'mcq', num: 8, tag: 'Thông hiểu • Không chắc chắn',
+                            prompt: "Phong: 'Do you think our class will win the tug-of-war competition?'<br>Kien: '_________________'",
+                            options: ["A. I'm not really sure. Class 8B is also very strong.", "B. Yes, we lost yesterday.", "C. Tug-of-war is a folk game.", "D. Congratulations!"],
+                            answer: 0,
+                            hint: "Dịch: Phong hỏi Kiên có nghĩ lớp mình sẽ thắng kéo co không. Kiên đáp: 'Mình không chắc lắm. Lớp 8B cũng rất mạnh'."
+                        }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 2. READING (33 questions total across the document)
+        // ---------------------------------------------------------------------
+        {
+            id: 'reading',
+            shortTitle: 'Đọc (Reading)',
+            title: 'Kỹ năng Đọc (Reading)',
+            subtitle: 'Cloze Reading, Đọc hiểu, Biển báo & Đề tổng hợp Reading Test',
+            icon: 'fa-book-open-reader',
+            color: 'emerald',
+            badgeBg: 'bg-emerald-100 text-emerald-700',
+            accentBg: 'bg-emerald-600',
+            theoryHtml: `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 text-sm text-slate-700">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-emerald-600"></i> Hướng dẫn ôn tập Kỹ năng Đọc theo Ma trận
+                    </h3>
+                    <p>Chuyên đề Reading chiếm <strong>30% tổng số điểm</strong> đề thi Cuối học kỳ I (12 câu trắc nghiệm):</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>3 câu Đọc thông báo / biển báo ngắn</strong> (Public places – Mức độ Nhận biết): chú ý từ khóa mệnh lệnh như <em>Do not touch, Keep off, Silence, Log off, Free entrance...</em></li>
+                        <li><strong>5 câu Đọc điền khuyết</strong> (Cloze Reading 100–130 từ – Nhận biết & Thông hiểu): chú ý cụm từ cố định (collocations như <em>take place, full of, suffer from, peer pressure</em>), từ loại và thì của động từ.</li>
+                        <li><strong>4 câu Đọc hiểu</strong> (Reading Comprehension 150–180 từ – Thông hiểu & Vận dụng): đọc kỹ câu hỏi trước, gạch chân từ khóa rồi tìm dẫn chứng tương ứng trong đoạn văn.</li>
+                    </ul>
+                </div>
+            `,
+            sections: [
+                {
+                    id: 'r_cloze',
+                    tabLabel: 'Cloze Reading (10)',
+                    title: 'Phần I: Dạng bài Đọc điền khuyết (Cloze Reading)',
+                    passages: [
+                        {
+                            title: 'Bài đọc 1: Lễ hội Kate (Unit 5 – Our Customs & Traditions)',
+                            text: '"The Kate Festival is the most important festival of the Cham in Viet Nam. It is held for three days at the beginning of October. The main ceremony takes <strong>(1)</strong> ______ in Po Rume, Po Nugar, and Po Klong Garai towers in Ninh Thuan Province. The festival helps people remember Cham heroes and <strong>(2)</strong> ______ their ancestors. It is also a time for people to relax, visit each other, and wish others <strong>(3)</strong> ______ luck. For festival goers, it is a great opportunity to <strong>(4)</strong> ______ the beauty in the Cham culture. The ceremony starts with people calling their ancestors and gods. Then, they pray for health and prosperity. The festival follows with traditional music and dance performances. The festival is full <strong>(5)</strong> ______ sounds and colours, and is a wonderful time for both the locals and visitors."',
+                            questions: [
+                                { key: 'r1', type: 'mcq', num: '1.1', prompt: 'Chọn từ điền vào chỗ trống (1):', options: ['A. time', 'B. place', 'C. effort', 'D. occasion'], answer: 1, hint: 'Cụm từ cố định: <strong>take place</strong> (diễn ra). Dịch: Lễ chính diễn ra tại các tháp Po Rume...' },
+                                { key: 'r2', type: 'mcq', num: '1.2', prompt: 'Chọn từ điền vào chỗ trống (2):', options: ['A. worship', 'B. miss', 'C. offer', 'D. pray'], answer: 0, hint: '<strong>worship ancestors</strong> (thờ cúng tổ tiên).' },
+                                { key: 'r3', type: 'mcq', num: '1.3', prompt: 'Chọn từ điền vào chỗ trống (3):', options: ['A. happy', 'B. nice', 'C. good', 'D. lucky'], answer: 2, hint: 'Cụm từ: <strong>wish someone good luck</strong> (chúc ai may mắn).' },
+                                { key: 'r4', type: 'mcq', num: '1.4', prompt: 'Chọn từ điền vào chỗ trống (4):', options: ['A. take', 'B. show', 'C. look', 'D. experience'], answer: 1, hint: '<strong>show the beauty</strong> (thể hiện / phô diễn vẻ đẹp văn hóa Chăm).' },
+                                { key: 'r5', type: 'mcq', num: '1.5', prompt: 'Chọn từ điền vào chỗ trống (5):', options: ['A. of', 'B. with', 'C. for', 'D. in'], answer: 0, hint: 'Cấu trúc: <strong>be full of + N</strong> (ngập tràn / đầy ắp cái gì).' }
+                            ]
+                        },
+                        {
+                            title: 'Bài đọc 2: Làng quê ven sông (Unit 2 – Life in the Countryside)',
+                            text: '"I live in a village by Mekong River. Every day, like most of my friends, I walk to school. It is three kilometers away. After class, I often <strong>(1)</strong> ______ my mother to collect water from the river and <strong>(2)</strong> ______ the chickens. At the weekend, the villagers often gather at the community hall where there is a TV. The adults watch TV, <strong>(3)</strong> ______ more often they talk about their farm work and exchange news. The children run around, playing games and shouting <strong>(4)</strong> ______. Laughter is heard everywhere. My father sometimes takes me to the market town nearby where he sells our home <strong>(5)</strong> ______ like vegetables, fruits, eggs... He then buys me an ice cream and lets me take a ride on the electric train in the town square. I love those trips."',
+                            questions: [
+                                { key: 'r6', type: 'mcq', num: '2.1', prompt: 'Chọn từ điền vào chỗ trống (1):', options: ['A. watch', 'B. help', 'C. play', 'D. live'], answer: 1, hint: 'Cấu trúc: <strong>help + O + to V</strong> (giúp ai làm gì).' },
+                                { key: 'r7', type: 'mcq', num: '2.2', prompt: 'Chọn từ điền vào chỗ trống (2):', options: ['A. herd', 'B. drink', 'C. feed', 'D. eat'], answer: 2, hint: 'Cụm từ: <strong>feed the chickens</strong> (cho gà ăn).' },
+                                { key: 'r8', type: 'mcq', num: '2.3', prompt: 'Chọn từ điền vào chỗ trống (3):', options: ['A. and', 'B. because', 'C. so', 'D. but'], answer: 3, hint: 'Từ nối đối lập: <strong>but</strong> (nhưng). Người lớn xem TV, nhưng thường trò chuyện hơn...' },
+                                { key: 'r9', type: 'mcq', num: '2.4', prompt: 'Chọn từ điền vào chỗ trống (4):', options: ['A. merrily', 'B. happy', 'C. well', 'D. carefully'], answer: 0, hint: 'Trạng từ cách thức bổ nghĩa cho động từ <em>shouting</em> → <strong>merrily</strong> (vui vẻ).' },
+                                { key: 'r10', type: 'mcq', num: '2.5', prompt: 'Chọn từ điền vào chỗ trống (5):', options: ['A. farm', 'B. products', 'C. television', 'D. living room'], answer: 1, hint: '<strong>home products</strong> (nông sản gia đình).' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'r_comp',
+                    tabLabel: 'Đọc hiểu (8)',
+                    title: 'Phần II: Dạng bài Đọc hiểu (Reading Comprehension)',
+                    passages: [
+                        {
+                            title: 'Bài đọc 1: Dân tộc Tày (Unit 4 – Ethnic Groups)',
+                            text: '"Tay ethnic group, with more than 1.6 million of the population, is the second largest ethnic group in Viet Nam. They inhabit northern Viet Nam such as Cao Bang, Lang Son, Bac Kan, Thai Nguyen, Quang Ninh, and some of the regions in Bac Ninh, Bac Giang. The Tay language belongs to the Tay-Thai Group. The Tay has developed a rich culture of poems, songs, epics, tales, funny stories, and dance. Famous folk song performing of the Tay is \'Then\'. It is sung at the events such as worshipping for ancestors, wishing for health or good crops. Dan Tinh is a traditional musical instrument of the Tay and plays an indispensable role in their spiritual life. The Tay wear traditional clothes made of indigo-dyed cotton. They live in stilt houses with tile or thatch roofs. They are skilled in wet rice cultivation and traditionally use wooden threshing frames called \'Loong\' during harvest time."',
+                            questions: [
+                                { key: 'rc1', type: 'mcq', num: 1, prompt: 'What is the population of the Tay ethnic group in Viet Nam?', options: ['A. About 54 million', 'B. More than 1.6 million', 'C. Less than 1 million', 'D. 16 million'], answer: 1, hint: "Dẫn chứng: 'Tay ethnic group, with <strong>more than 1.6 million</strong> of the population...'" },
+                                { key: 'rc2', type: 'mcq', num: 2, prompt: "Which of the following statements is TRUE about 'Then'?", options: ['A. It is a traditional stilt house.', 'B. It is a popular folk song performance sung at spiritual events.', 'C. It is a wooden threshing frame.', 'D. It is an indigo-dyed cotton costume.'], answer: 1, hint: "Dẫn chứng: 'Famous folk song performing of the Tay is Then. It is sung at the events such as worshipping...'" },
+                                { key: 'rc3', type: 'mcq', num: 3, prompt: "What is 'Dan Tinh'?", options: ['A. A traditional dance of the Tay.', 'B. A traditional folk song.', 'C. An indispensable traditional musical instrument.', 'D. A tool for rice cultivation.'], answer: 2, hint: "Dẫn chứng: 'Dan Tinh is a traditional musical instrument of the Tay...'" },
+                                { key: 'rc4', type: 'mcq', num: 4, prompt: 'What material do the Tay use to make their traditional clothes?', options: ['A. Silk dyed in red', 'B. Indigo-dyed cotton', 'C. Wool and nylon', 'D. Synthetic fiber'], answer: 1, hint: "Dẫn chứng: 'The Tay wear traditional clothes made of <strong>indigo-dyed cotton</strong>.'" }
+                            ]
+                        },
+                        {
+                            title: 'Bài đọc 2: Lễ mừng thọ (Unit 5 – Our Customs & Traditions)',
+                            text: '"On the fifth day of Tet, Binh An Village holds a longevity celebration for elderly people over 70. This tradition has continued for centuries in the village. In the morning, everyone dresses nicely and walks to the village temple. The elders wear traditional red or blue Ao Dai. The celebration begins with an official ceremony where the village leader gives speeches to praise the elders\' contribution to the community. After that, each elder receives a longevity flag, flowers, and gifts from their families and the village council. In the afternoon, families host festive meals at home with five-coloured sticky rice and traditional dishes. Children and grandchildren gather to wish the elders good health and long life. The celebration is not only a gift to the elderly but also a way to educate younger generations about showing respect and gratitude to senior family members."',
+                            questions: [
+                                { key: 'rc5', type: 'mcq', num: 1, prompt: 'What is the main topic of the passage?', options: ['A. A longevity celebration for the elderly in Binh An Village.', 'B. How to cook five-coloured sticky rice.', 'C. Tet decorations in modern villages.', 'D. Traditional clothes of Viet Nam.'], answer: 0, hint: "Dẫn chứng: '...Binh An Village holds a <strong>longevity celebration for elderly people over 70</strong>.'" },
+                                { key: 'rc6', type: 'mcq', num: 2, prompt: 'How do villagers go to the village temple on the fifth day of Tet?', options: ['A. By car', 'B. By bicycle', 'C. On foot (walk)', 'D. By bus'], answer: 2, hint: "Dẫn chứng: '...everyone dresses nicely and <strong>walks</strong> to the village temple.' (walk = on foot)" },
+                                { key: 'rc7', type: 'mcq', num: 3, prompt: 'According to the passage, what do the elders receive during the ceremony?', options: ['A. Red envelopes and computers', 'B. A longevity flag, flowers, and gifts', 'C. Five-coloured sticky rice and clothes', 'D. Books and traditional songs'], answer: 1, hint: "Dẫn chứng: '...each elder receives <strong>a longevity flag, flowers, and gifts</strong>...'" },
+                                { key: 'rc8', type: 'mcq', num: 4, prompt: 'Why is the longevity celebration meaningful to younger generations?', options: ['A. It teaches them how to earn money.', 'B. It educates them about showing respect and gratitude to elders.', 'C. It forces them to wear traditional Ao Dai.', 'D. It gives them a long holiday.'], answer: 1, hint: "Dẫn chứng: '...a way to educate younger generations about <strong>showing respect and gratitude</strong> to senior family members.'" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'r_signs',
+                    tabLabel: 'Biển báo (3)',
+                    title: 'Phần III: Dạng bài Đọc biển báo / Thông báo ngắn (Public Places)',
+                    questions: [
+                        { key: 'rs1', type: 'mcq', num: 1, tag: 'Library Notice', prompt: '<div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-semibold text-sm mb-2">"SILENCE PLEASE! Turn off all mobile phones or keep them in silent mode while reading in the library."</div>What does this notice / sign mean?', options: ['A. You can talk loudly in the library.', 'B. You must not make noise or let phone ringtones sound inside.', 'C. Mobile phones are forbidden from being brought into the library.', 'D. You can play games on your phone without headphones.'], answer: 1, hint: "'Silence please' (Xin giữ trật tự) + 'keep in silent mode' (để chế độ im lặng) = Không được làm ồn hoặc để điện thoại reo." },
+                        { key: 'rs2', type: 'mcq', num: 2, tag: 'Museum Sign', prompt: '<div class="p-3 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-900 font-semibold text-sm mb-2">"ATTENTION VISITORS: Do not touch any historical exhibits. No flash photography allowed!"</div>What does this notice / sign mean?', options: ['A. Visitors are allowed to touch the items.', 'B. Flash photography is recommended.', 'C. Visitors must not touch exhibits and must not use flash photography.', 'D. You can take photos with flash if you pay extra.'], answer: 2, hint: "'Do not touch' (Không chạm vào) + 'No flash photography' (Không chụp ảnh dùng đèn flash)." },
+                        { key: 'rs3', type: 'mcq', num: 3, tag: 'Park Notice', prompt: '<div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-semibold text-sm mb-2">"NOTICE: Keep off the grass. Please put all empty bottles and trash into the green recycling bins."</div>What does this notice / sign mean?', options: ['A. Walking on the grass is encouraged.', 'B. People should throw trash on the lawn.', 'C. Do not walk on the grass and dispose of garbage in the correct bins.', 'D. Green bins are only for leftover food.'], answer: 2, hint: "'Keep off the grass' (Không đi lên cỏ) + 'put trash into green recycling bins' (Vứt rác đúng thùng tái chế màu xanh)." }
+                    ]
+                },
+                {
+                    id: 'r_test',
+                    tabLabel: 'Đề tổng hợp (12)',
+                    title: 'Phần IV: Đề ôn tập Kỹ năng Đọc tổng hợp (12 câu chuẩn ma trận)',
+                    passages: [
+                        {
+                            title: 'Task 1: Public Notices & Signs (Questions 1–3)',
+                            text: '',
+                            questions: [
+                                { key: 'rt1', type: 'mcq', num: 1, tag: 'School Computer Room', prompt: '<div class="p-3 rounded-xl bg-slate-100 border border-slate-300 font-semibold text-sm mb-2">"LOG OFF YOUR ACCOUNT AND TURN OFF MONITOR BEFORE LEAVING."</div>', options: ['A. Leave the computer running when you finish.', 'B. You must sign out of your account and switch off the screen before leaving.', 'C. Do not log into your account in the computer room.', 'D. Only teachers can turn off the monitor.'], answer: 1, hint: 'Log off = sign out; Turn off monitor = switch off the screen.' },
+                                { key: 'rt2', type: 'mcq', num: 2, tag: 'Local Park', prompt: '<div class="p-3 rounded-xl bg-slate-100 border border-slate-300 font-semibold text-sm mb-2">"PETS MUST BE KEPT ON A LEASH AT ALL TIMES."</div>', options: ['A. Pets can run freely in the park.', 'B. You cannot bring pets into the park.', 'C. Dogs and pets must be controlled with a chain/lead.', 'D. Pets are only allowed at weekends.'], answer: 2, hint: 'Kept on a leash = được xích / kiểm soát bằng dây xích.' },
+                                { key: 'rt3', type: 'mcq', num: 3, tag: 'Village Cultural House', prompt: '<div class="p-3 rounded-xl bg-slate-100 border border-slate-300 font-semibold text-sm mb-2">"TRADITIONAL DANCE CLASS: EVERY SATURDAY AT 8.00 A.M. FREE ENTRANCE!"</div>', options: ['A. You have to pay money to join the dance class.', 'B. The dance class takes place on Saturday mornings without any fee.', 'C. The class is held every day at 8.00 a.m.', 'D. Only elderly people can attend the class.'], answer: 1, hint: 'Free entrance = miễn phí vé vào cửa / không thu phí.' }
+                            ]
+                        },
+                        {
+                            title: 'Task 2: Cloze Reading – Teenagers (Questions 4–8)',
+                            text: '"Teenagers today face various challenges in their daily life. Secondary school students often suffer <strong>(4)</strong> ______ stress due to heavy schoolwork and upcoming examinations. To deal with peer <strong>(5)</strong> ______, many teens try hard to fit in with their classmate groups. However, participating in outdoor activities or taking up a hobby like playing sports can help them <strong>(6)</strong> ______ stress effectively. In addition, spending quality time with family members builds strong family <strong>(7)</strong> ______. If teenagers learn how to manage their time properly, they <strong>(8)</strong> ______ a balanced and healthy lifestyle."',
+                            questions: [
+                                { key: 'rt4', type: 'mcq', num: 4, prompt: 'Blank (4):', options: ['A. from', 'B. of', 'C. with', 'D. about'], answer: 0, hint: 'Cụm từ: <strong>suffer from + N</strong> (chịu đựng / bị áp lực).' },
+                                { key: 'rt5', type: 'mcq', num: 5, prompt: 'Blank (5):', options: ['A. pressure', 'B. advice', 'C. boundary', 'D. support'], answer: 0, hint: '<strong>peer pressure</strong> (áp lực từ bạn bè cùng lứa).' },
+                                { key: 'rt6', type: 'mcq', num: 6, prompt: 'Blank (6):', options: ['A. increase', 'B. reduce', 'C. create', 'D. maintain'], answer: 1, hint: '<strong>reduce stress</strong> (giảm căng thẳng).' },
+                                { key: 'rt7', type: 'mcq', num: 7, prompt: 'Blank (7):', options: ['A. bonds', 'B. customs', 'C. rules', 'D. tasks'], answer: 0, hint: '<strong>family bonds</strong> (tình cảm / sự gắn kết gia đình).' },
+                                { key: 'rt8', type: 'mcq', num: 8, prompt: 'Blank (8):', options: ['A. have', 'B. had', 'C. will have', 'D. would have'], answer: 2, hint: 'Câu điều kiện loại 1: If + HTĐ (<em>learn</em>), TLĐ (<strong>will have</strong>).' }
+                            ]
+                        },
+                        {
+                            title: 'Task 3: Reading Comprehension – Living in the Countryside (Questions 9–12)',
+                            text: '"Living in the countryside offers numerous benefits that are hard to find in busy urban areas. First, the air quality in rural villages is significantly fresher because there are fewer vehicles and industrial factories. People living in the countryside can enjoy open spaces, green fields, and peaceful surroundings every day. Second, country life fosters a close-knit community spirit. Neighbors usually know each other well, share home-grown vegetables, and readily offer help whenever someone is in need. Furthermore, the cost of living in rural areas is generally lower than in big cities, allowing families to save more money. However, village life also has a few drawbacks, such as limited entertainment facilities and longer travel distances to specialized hospitals or universities. Despite these disadvantages, many people still prefer relocating to peaceful villages for a healthier and stress-free lifestyle."',
+                            questions: [
+                                { key: 'rt9', type: 'mcq', num: 9, prompt: 'What is the main idea of the reading passage?', options: ['A. The drawbacks of living in big cities', 'B. The benefits and some drawbacks of living in the countryside', 'C. How to grow fresh vegetables in rural areas', 'D. Transportation systems in modern villages'], answer: 1, hint: 'Đoạn văn phân tích cả lợi ích (không khí, cộng đồng, chi phí) và một số hạn chế (giải trí, y tế, giáo dục) của đời sống nông thôn.' },
+                                { key: 'rt10', type: 'mcq', num: 10, prompt: 'According to the passage, why is rural air quality fresher?', options: ['A. Because there are many modern entertainment centers', 'B. Because villagers plant trees inside their houses', 'C. Because there are fewer vehicles and industrial factories', 'D. Because the cost of living is lower'], answer: 2, hint: "Dẫn chứng: 'fresher because there are <strong>fewer vehicles and industrial factories</strong>.'" },
+                                { key: 'rt11', type: 'mcq', num: 11, prompt: "The phrase 'close-knit' in the second paragraph is closest in meaning to:", options: ['A. distant and cold', 'B. connected and friendly', 'C. noisy and busy', 'D. modern and expensive'], answer: 1, hint: "'close-knit community spirit' = tinh thần cộng đồng gắn kết, thân thiết (connected and friendly)." },
+                                { key: 'rt12', type: 'mcq', num: 12, prompt: 'Which of the following is NOT mentioned as a disadvantage of village life?', options: ['A. Limited entertainment facilities', 'B. Longer travel distances to specialized hospitals', 'C. High cost of daily food', 'D. Longer travel distances to universities'], answer: 2, hint: "Tác giả nêu chi phí sống ở nông thôn thấp hơn ('cost of living is generally lower'), nên giá thực phẩm cao KHÔNG phải bất lợi." }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 3. WRITING (27 smart-graded text questions)
+        // ---------------------------------------------------------------------
+        {
+            id: 'writing',
+            shortTitle: 'Viết (Writing)',
+            title: 'Kỹ năng Viết (Writing)',
+            subtitle: '27 câu tự luận chấm thông minh • So sánh trạng từ, Từ nối, Wh-questions, If/Unless',
+            icon: 'fa-pen-nib',
+            color: 'violet',
+            badgeBg: 'bg-violet-100 text-violet-700',
+            accentBg: 'bg-violet-600',
+            theoryHtml: `
+                <div class="space-y-5 text-sm text-slate-700">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">1. So sánh hơn của trạng từ (Comparative of Adverbs)</h3>
+                        <p class="mb-2"><strong>Công thức:</strong> S<sub>1</sub> + V + adv-er / more + adv + than + S<sub>2</sub></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Trạng từ ngắn: thêm <strong>-er</strong> (<em>fast → faster, hard → harder, early → earlier</em>).</li>
+                            <li>Trạng từ dài (thường đuôi -ly): thêm <strong>more</strong> phía trước (<em>carefully → more carefully, slowly → more slowly</em>).</li>
+                            <li>Bất quy tắc: <em>well → better, badly → worse, far → farther/further, little → less, much/many → more</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">2. Từ nối & Trạng từ liên kết (Conjunctions)</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>and</strong> (bổ sung), <strong>but / yet</strong> (đối lập), <strong>or</strong> (lựa chọn/cảnh báo), <strong>so</strong> (kết quả) — đứng sau dấu phẩy.</li>
+                            <li><strong>however</strong> (tuy nhiên), <strong>therefore</strong> (do đó) — đứng sau dấu chấm (.) hoặc chấm phẩy (;), và có dấu phẩy (,) theo sau.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">3. Quy trình 3 bước đặt câu hỏi (Wh-questions)</h3>
+                        <p>B1: Xác định từ để hỏi (Who, What, Where, When, Why, Which, How many, How long...).<br>B2: Đảo trợ động từ / tobe lên trước chủ ngữ: <strong>Wh-word + am/is/are/do/does/did/will + S + V(bare)...?</strong><br>B3: Bỏ hoàn toàn phần gạch chân khỏi câu hỏi.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">4. Câu điều kiện loại 1 (If / Unless)</h3>
+                        <p><strong>If + S + V(s/es), S + will / won't + V(bare)</strong><br>• <em>Unless = If ... not</em> (mệnh đề sau Unless luôn ở dạng <strong>khẳng định</strong>).<br>• Câu mệnh lệnh có <em>or</em>: <em>V(bare) ... or S + will... → If you don't + V(bare)..., S + will...</em></p>
+                    </div>
+                </div>
+            `,
+            sections: [
+                {
+                    id: 'w1',
+                    tabLabel: 'So sánh trạng từ (5)',
+                    title: 'Phần I: So sánh hơn của trạng từ (Comparative of Adverbs)',
+                    questions: [
+                        { key: 'w1', type: 'text', num: 1, prompt: 'Horses can run ____________ (fast) than buffalos.', answers: ['faster'], hint: "Trạng từ 1 âm tiết 'fast' thêm -er thành 'faster'." },
+                        { key: 'w2', type: 'text', num: 2, prompt: 'You made the same mistake again. You should check your paper ____________ (carefully) before handing it in.', answers: ['more carefully'], hint: "Trạng từ dài 'carefully' đi với 'more' → 'more carefully'." },
+                        { key: 'w3', type: 'text', num: 3, prompt: 'All these students are good, but some work ____________ (hard) than others.', answers: ['harder'], hint: "Trạng từ 1 âm tiết 'hard' → 'harder'." },
+                        { key: 'w4', type: 'text', num: 4, prompt: 'Girls normally become mature ____________ (early) than boys.', answers: ['earlier'], hint: "Trạng từ 'early' đổi y → i + er → 'earlier'." },
+                        { key: 'w5', type: 'text', num: 5, prompt: 'Sắp xếp câu: Can / you / speak / more / slowly / so / I / can / understand / you?', answers: ['Can you speak more slowly so I can understand you?'], hint: "Cấu trúc câu hỏi yêu cầu lịch sự với trạng từ 'more slowly'." }
+                    ]
+                },
+                {
+                    id: 'w2',
+                    tabLabel: 'Từ nối (4)',
+                    title: 'Phần II: Kết hợp câu dùng từ nối (Conjunctions)',
+                    questions: [
+                        { key: 'w6', type: 'text', num: 1, prompt: "Jack's overweight, ____________ he continues to eat lots of chocolate and fast food. (and, so, yet)", answers: ['yet', 'but'], hint: 'Mệnh đề 2 đối lập với mệnh đề 1 (bị thừa cân nhưng vẫn ăn đồ ngọt) → yet / but.' },
+                        { key: 'w7', type: 'text', num: 2, prompt: "I've worked on the computer for 10 hours today, ____________ I've got a headache. (and, so, but)", answers: ['so'], hint: 'Mệnh đề 2 chỉ kết quả của mệnh đề 1 → so.' },
+                        { key: 'w8', type: 'text', num: 3, prompt: "Nối câu dùng <strong>therefore</strong>: My alarm didn't go off this morning. I was late.", answers: ["My alarm didn't go off this morning; therefore, I was late.", "My alarm didn't go off this morning. Therefore, I was late."], hint: "Dùng 'therefore' diễn tả kết quả, đứng sau dấu chấm phẩy (hoặc dấu chấm) và trước dấu phẩy." },
+                        { key: 'w9', type: 'text', num: 4, prompt: 'You can choose to learn Japanese ____________ Korean as your second foreign language. (or, and, so)', answers: ['or'], hint: 'Diễn tả sự lựa chọn giữa tiếng Nhật hoặc tiếng Hàn → or.' }
+                    ]
+                },
+                {
+                    id: 'w3',
+                    tabLabel: 'Đặt câu hỏi (5)',
+                    title: 'Phần III: Đặt câu hỏi cho phần gạch chân',
+                    questions: [
+                        { key: 'w10', type: 'text', num: 1, prompt: 'Of 54 ethnic groups in Viet Nam, <u class="pron-u">the Kinh</u> is the largest.', answers: ['Which ethnic group is the largest of 54 ethnic groups in Viet Nam?'], hint: "Gạch chân đối tượng lựa chọn 'the Kinh' → dùng 'Which ethnic group...'." },
+                        { key: 'w11', type: 'text', num: 2, prompt: 'This dish is called five-coloured sticky rice <u class="pron-u">because it has five colours: red, yellow, green, purple and white</u>.', answers: ['Why is this dish called five-coloured sticky rice?'], hint: "Gạch chân chỉ lý do 'because...' → dùng 'Why...'." },
+                        { key: 'w12', type: 'text', num: 3, prompt: 'There are <u class="pron-u">54</u> ethnic groups in Viet Nam.', answers: ['How many ethnic groups are there in Viet Nam?'], hint: "Gạch chân số lượng '54' → dùng 'How many...'." },
+                        { key: 'w13', type: 'text', num: 4, prompt: 'We are going to the Flower Festival in Da Lat <u class="pron-u">with my parents</u>.', answers: ['Who are you going to the Flower Festival in Da Lat with?'], hint: "Gạch chân người 'with my parents' → dùng 'Who... with?'." },
+                        { key: 'w14', type: 'text', num: 5, prompt: 'It takes <u class="pron-u">about 2 hours</u> to travel from Ha Noi to Nha Trang by plane.', answers: ['How long does it take to travel from Ha Noi to Nha Trang by plane?'], hint: "Gạch chân khoảng thời gian 'about 2 hours' → dùng 'How long...'." }
+                    ]
+                },
+                {
+                    id: 'w4',
+                    tabLabel: 'If / Unless (5)',
+                    title: 'Phần IV: Viết lại câu dùng Câu điều kiện loại 1 (If / Unless)',
+                    questions: [
+                        { key: 'w15', type: 'text', num: 1, prompt: 'We will go there unless it rains.', answers: ["If it doesn't rain, we will go there."], hint: "Đổi 'unless it rains' → 'If it doesn't rain'." },
+                        { key: 'w16', type: 'text', num: 2, prompt: "They must take care of the steps or they'll get hurt.", answers: ["If they don't take care of the steps, they'll get hurt.", "If they don't take care of the steps, they will get hurt."], hint: "Chuyển câu mệnh lệnh có 'or' sang mệnh đề If phủ định." },
+                        { key: 'w17', type: 'text', num: 3, prompt: "If Tom doesn't study hard, he will fail the exams.", answers: ['Unless Tom studies hard, he will fail the exams.'], hint: "Bỏ 'If... doesn't' thành 'Unless... studies' (khẳng định)." },
+                        { key: 'w18', type: 'text', num: 4, prompt: 'Walk faster or you will miss the bus.', answers: ["If you don't walk faster, you will miss the bus.", 'Unless you walk faster, you will miss the bus.'], hint: "Chuyển câu mệnh lệnh có 'or' thành mệnh đề If phủ định hoặc Unless." },
+                        { key: 'w19', type: 'text', num: 5, prompt: "If Tom doesn't finish his homework, his mother won't let him watch TV.", answers: ["Unless Tom finishes his homework, his mother won't let him watch TV."], hint: "Bỏ 'If... doesn't finish' đổi thành 'Unless Tom finishes'." }
+                    ]
+                },
+                {
+                    id: 'w5',
+                    tabLabel: 'Đề tổng hợp (8)',
+                    title: 'Phần V: Đề ôn tập Kỹ năng Viết tổng hợp (8 câu)',
+                    questions: [
+                        { key: 'w20', type: 'text', num: 1, prompt: 'A sports car can travel faster than a normal car.', answers: ['A normal car travels more slowly than a sports car.', 'A normal car can travel more slowly than a sports car.'], hint: "Viết lại bằng so sánh hơn của trạng từ trái nghĩa 'more slowly'." },
+                        { key: 'w21', type: 'text', num: 2, prompt: 'I arrived at the cinema early, but my friend arrived earlier.', answers: ['My friend arrived at the cinema earlier than I did.', 'My friend arrived at the cinema earlier than me.'], hint: "So sánh hơn của trạng từ 'early' → 'earlier than'." },
+                        { key: 'w22', type: 'text', num: 3, prompt: "Study hard or you won't pass the final examination.", answers: ["If you don't study hard, you won't pass the final examination."], hint: "Đổi mệnh lệnh có 'or' thành mệnh đề điều kiện loại 1 với 'If'." },
+                        { key: 'w23', type: 'text', num: 4, prompt: 'Unless it stops raining, we cannot hold the outdoor festival.', answers: ["If it doesn't stop raining, we cannot hold the outdoor festival."], hint: "Đổi 'Unless' thành 'If ... doesn't'." },
+                        { key: 'w24', type: 'text', num: 5, prompt: 'My sister spent <u class="pron-u">3 hours</u> decorating her bedroom yesterday.', answers: ['How long did your sister spend decorating her bedroom yesterday?'], hint: "Đặt câu hỏi cho khoảng thời gian '3 hours' → dùng 'How long...'." },
+                        { key: 'w25', type: 'text', num: 6, prompt: 'The Thai people build stilt houses <u class="pron-u">to prevent attacks from wild animals</u>.', answers: ['Why do the Thai people build stilt houses?'], hint: "Đặt câu hỏi cho mục đích/lý do 'to prevent...' → dùng 'Why...'." },
+                        { key: 'w26', type: 'text', num: 7, prompt: 'The weather was extremely cold. We decided to stay indoors.', answers: ['The weather was extremely cold, so we decided to stay indoors.'], hint: "Nối câu dùng từ nối chỉ kết quả 'so'." },
+                        { key: 'w27', type: 'text', num: 8, prompt: "Mai wanted to buy a new traditional costume. She didn't have enough money.", answers: ["Mai wanted to buy a new traditional costume; however, she didn't have enough money.", "Mai wanted to buy a new traditional costume. However, she didn't have enough money."], hint: "Nối câu dùng trạng từ liên kết đối lập 'however'." }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 4. GRAMMAR (41 questions matching the full document sections I-V)
+        // ---------------------------------------------------------------------
+        {
+            id: 'grammar',
+            shortTitle: 'Ngữ pháp',
+            title: 'Ngữ pháp (Grammar)',
+            subtitle: 'Số lượng, Mạo từ (Ø), Tương lai đơn/If/Unless, Wh-questions & Đề tổng hợp',
+            icon: 'fa-spell-check',
+            color: 'amber',
+            badgeBg: 'bg-amber-100 text-amber-800',
+            accentBg: 'bg-amber-500',
+            theoryHtml: `
+                <div class="space-y-5 text-sm text-slate-700">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">1. Từ chỉ số lượng & Danh từ (Quantifiers)</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>a / an</strong>: danh từ đếm được số ít.</li>
+                            <li><strong>many / a few</strong>: danh từ đếm được số nhiều.</li>
+                            <li><strong>much / a little</strong>: danh từ không đếm được.</li>
+                            <li><strong>some</strong>: dùng cho cả đếm được số nhiều & không đếm được (câu khẳng định, lời mời).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">2. Mạo từ & Zero Article (Ø)</h3>
+                        <p>Dùng <strong>the</strong> trước nhạc cụ đi với <em>play</em> (<em>play the guitar</em>), vật duy nhất, so sánh nhất, tên nước liên bang (<em>the UK, the USA</em>).<br><strong>KHÔNG dùng mạo từ (Ø)</strong> trước: bữa ăn, môn học, ngôn ngữ, môn thể thao/trò chơi (<em>chess, badminton</em>), phương tiện sau <em>by</em>, tên quốc gia đơn lẻ (<em>Canada, Viet Nam</em>).</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">3. Tương lai đơn & Câu điều kiện loại 1</h3>
+                        <p><strong>If + S + V(s/es), S + will / won't + V(bare)</strong><br><strong>Unless + S + V(s/es) (khẳng định)</strong> = If + S + don't/doesn't + V.</p>
+                    </div>
+                </div>
+            `,
+            sections: [
+                {
+                    id: 'g1',
+                    tabLabel: 'Quantifiers (8)',
+                    title: 'Phần I: Điền a, an, much, many, a few, a little',
+                    questions: [
+                        { key: 'g1', type: 'text', num: 1, prompt: 'My uncle has ______ coffee plantation in Kon Tum.', answers: ['a'], hint: "coffee plantation là danh từ đếm được số ít." },
+                        { key: 'g2', type: 'text', num: 2, prompt: 'How ______ ethnic groups live on the Hoang Lien Son mountain range?', answers: ['many'], hint: "ethnic groups là danh từ đếm được số nhiều." },
+                        { key: 'g3', type: 'text', num: 3, prompt: 'There are only ______ waterwheels left in my village.', answers: ['a few'], hint: "waterwheels là danh từ đếm được số nhiều → a few." },
+                        { key: 'g4', type: 'text', num: 4, prompt: "You should add ______ more water to your noodles. It's a bit dry.", answers: ['a little'], hint: "water là danh từ không đếm được → a little." },
+                        { key: 'g5', type: 'text', num: 5, prompt: 'How ______ information about the Van Kieu have you collected?', answers: ['much'], hint: "information là danh từ không đếm được → much." },
+                        { key: 'g6', type: 'text', num: 6, prompt: "We haven't got ______ petrol. We need to stop and get some.", answers: ['much'], hint: "petrol là danh từ không đếm được → much." },
+                        { key: 'g7', type: 'text', num: 7, prompt: 'You travel a lot. Have you been to ______ countries?', answers: ['many'], hint: "countries là danh từ đếm được số nhiều → many." },
+                        { key: 'g8', type: 'text', num: 8, prompt: 'There was ______ food in the fridge. It was nearly empty.', answers: ['a little'], hint: "food là danh từ không đếm được → a little." }
+                    ]
+                },
+                {
+                    id: 'g2',
+                    tabLabel: 'Articles (8)',
+                    title: 'Phần II: Điền mạo từ a, an, the hoặc Ø (nhập Ø hoặc 0 hoặc none)',
+                    questions: [
+                        { key: 'g9', type: 'text', num: 1, prompt: 'I like to play ______ chess with my grandfather.', answers: ['ø', '0', 'none'], hint: "Chess là môn thể thao/trò chơi → Zero article (Ø)." },
+                        { key: 'g10', type: 'text', num: 2, prompt: 'Would you like me to play ______ guitar for you?', answers: ['the'], hint: "Guitar là nhạc cụ đi với động từ 'play' → the." },
+                        { key: 'g11', type: 'text', num: 3, prompt: 'The children are playing ______ badminton in the yard.', answers: ['ø', '0', 'none'], hint: "Badminton là môn thể thao → Zero article (Ø)." },
+                        { key: 'g12', type: 'text', num: 4, prompt: 'When my father was a young man he was interested in ______ Chemistry.', answers: ['ø', '0', 'none'], hint: "Chemistry là môn học → Zero article (Ø)." },
+                        { key: 'g13', type: 'text', num: 5, prompt: "I speak ______ English and French, but I don't speak Spanish. (nhập cho chỗ trống)", answers: ['ø', '0', 'none'], hint: "Trước tên các ngôn ngữ không dùng mạo từ (Ø)." },
+                        { key: 'g14', type: 'text', num: 6, prompt: '______ Gymnastics is very popular in our country.', answers: ['ø', '0', 'none'], hint: "Gymnastics là môn thể thao → Zero article (Ø)." },
+                        { key: 'g15', type: 'text', num: 7, prompt: 'We went to Can Tho by ______ air.', answers: ['ø', '0', 'none'], hint: "Phương tiện giao thông sau 'by' không dùng mạo từ (Ø)." },
+                        { key: 'g16', type: 'text', num: 8, prompt: "He's from ______ Canada. (nhập cho Canada)", answers: ['ø', '0', 'none'], hint: "Canada là quốc gia đơn lẻ (Ø). Lưu ý 'the UK' thì có 'the'." }
+                    ]
+                },
+                {
+                    id: 'g3',
+                    tabLabel: 'Future & If (8)',
+                    title: 'Phần III: Thì Tương lai đơn & Câu điều kiện loại 1',
+                    questions: [
+                        { key: 'g17', type: 'text', num: 1, prompt: 'If you (eat) ______ an apple every day, you will stay healthy.', answers: ['eat'], hint: "Mệnh đề If hiện tại đơn với chủ ngữ 'you' → eat." },
+                        { key: 'g18', type: 'text', num: 2, prompt: 'He (have) ______ sore eyes if he spends too much time on the computer.', answers: ['will have'], hint: "Mệnh đề chính dùng tương lai đơn → will have." },
+                        { key: 'g19', type: 'text', num: 3, prompt: "If the bridge (collapse) ______, we won't be able to cross the river.", answers: ['collapses'], hint: "Bridge số ít chia hiện tại đơn thêm -s → collapses." },
+                        { key: 'g20', type: 'text', num: 4, prompt: "If you don't save electricity, there (be) ______ a power cut.", answers: ['will be'], hint: "Mệnh đề chính dùng tương lai đơn → will be." },
+                        { key: 'g21', type: 'text', num: 5, prompt: 'We will go there unless it (rain) ______.', answers: ['rains'], hint: "Mệnh đề sau Unless chia hiện tại đơn ở dạng khẳng định → rains." },
+                        { key: 'g22', type: 'text', num: 6, prompt: 'Viết lại câu: We will go there unless it rains.', answers: ["If it doesn't rain, we will go there."], hint: "unless it rains = If it doesn't rain." },
+                        { key: 'g23', type: 'text', num: 7, prompt: 'Viết lại câu: Walk faster or you will miss the bus.', answers: ["If you don't walk faster, you will miss the bus.", 'Unless you walk faster, you will miss the bus.'], hint: "Mệnh lệnh + or → If you don't... hoặc Unless you..." },
+                        { key: 'g24', type: 'text', num: 8, prompt: "Viết lại câu: If Tom doesn't finish his homework, his mother won't let him watch TV.", answers: ["Unless Tom finishes his homework, his mother won't let him watch TV."], hint: "If Tom doesn't finish = Unless Tom finishes." }
+                    ]
+                },
+                {
+                    id: 'g4',
+                    tabLabel: 'Wh- & Yes/No (5)',
+                    title: 'Phần IV: Từ để hỏi (Wh-words) & Câu hỏi Yes/No',
+                    questions: [
+                        { key: 'g25', type: 'text', num: 1, prompt: 'Đặt câu hỏi cho từ gạch chân: Of 54 ethnic groups in Viet Nam, <u class="pron-u">the Kinh</u> is the largest.', answers: ['Which ethnic group is the largest of 54 ethnic groups in Viet Nam?'], hint: 'Dùng Which ethnic group...' },
+                        { key: 'g26', type: 'text', num: 2, prompt: 'Đặt câu hỏi: This dish is called five-coloured sticky rice <u class="pron-u">because it has five colours</u>.', answers: ['Why is this dish called five-coloured sticky rice?'], hint: 'Dùng Why...' },
+                        { key: 'g27', type: 'text', num: 3, prompt: 'Đặt câu hỏi: There are <u class="pron-u">54</u> ethnic groups in Viet Nam.', answers: ['How many ethnic groups are there in Viet Nam?'], hint: 'Dùng How many...' },
+                        { key: 'g28', type: 'text', num: 4, prompt: 'Chuyển sang câu hỏi Yes/No: There are 54 ethnic groups in Viet Nam.', answers: ['Are there 54 ethnic groups in Viet Nam?'], hint: 'Đảo Are lên đầu câu.' },
+                        { key: 'g29', type: 'text', num: 5, prompt: 'Chuyển sang câu hỏi Yes/No: I love mua sap, a popular folk dance of the Thai people.', answers: ['Do you love mua sap, a popular folk dance of the Thai people?'], hint: 'Đổi I → you và mượn trợ động từ Do.' }
+                    ]
+                },
+                {
+                    id: 'g5',
+                    tabLabel: 'Đề tổng hợp (12)',
+                    title: 'Phần V: Đề ôn tập tổng hợp Ngữ pháp (8 trắc nghiệm + 4 tự luận)',
+                    questions: [
+                        { key: 'g30', type: 'mcq', num: 1, prompt: 'How ______ ethnic groups live on the Hoang Lien Son mountain range?', options: ['A. much', 'B. many', 'C. a few'], answer: 1, hint: "Ethnic groups là danh từ đếm được số nhiều → 'many'." },
+                        { key: 'g31', type: 'mcq', num: 2, prompt: 'If you ______ an apple every day, you will stay healthy.', options: ['A. eat', 'B. ate', 'C. will eat'], answer: 0, hint: "Câu điều kiện loại 1: mệnh đề If dùng hiện tại đơn (eat)." },
+                        { key: 'g32', type: 'mcq', num: 3, prompt: 'I like to play ______ chess with my grandfather in the evening.', options: ['A. a', 'B. the', 'C. Ø'], answer: 2, hint: "Không dùng mạo từ trước tên các môn thể thao/trò chơi." },
+                        { key: 'g33', type: 'mcq', num: 4, prompt: 'Walk faster ______ you will miss the last bus.', options: ['A. so', 'B. or', 'C. but'], answer: 1, hint: "'or' nghĩa là 'hoặc / nếu không thì' dùng trong câu cảnh báo." },
+                        { key: 'g34', type: 'mcq', num: 5, prompt: "We haven't got ______ petrol left. We need to stop at the next gas station.", options: ['A. many', 'B. much', 'C. a few'], answer: 1, hint: "Petrol không đếm được, dùng 'much' trong câu phủ định." },
+                        { key: 'g35', type: 'mcq', num: 6, prompt: 'Would you like me to play ______ guitar for you?', options: ['A. a', 'B. the', 'C. Ø'], answer: 1, hint: "Dùng 'the' trước tên nhạc cụ đi với 'play'." },
+                        { key: 'g36', type: 'mcq', num: 7, prompt: 'Unless Tom ______ hard, he will fail the upcoming examination.', options: ['A. studies', "B. doesn't study", 'C. will study'], answer: 0, hint: "Sau 'Unless' luôn là thì hiện tại đơn dạng khẳng định (studies)." },
+                        { key: 'g37', type: 'mcq', num: 8, prompt: '______ is it from your home to the nearest communal house?', options: ['A. How long', 'B. How far', 'C. How much'], answer: 1, hint: "Dùng 'How far' để hỏi khoảng cách." },
+                        { key: 'g38', type: 'text', num: 9, prompt: "Viết lại câu (dùng IF): We will go camping tomorrow unless it rains.", answers: ["If it doesn't rain, we will go camping tomorrow."], hint: "unless it rains → If it doesn't rain." },
+                        { key: 'g39', type: 'text', num: 10, prompt: "Viết lại câu (dùng UNLESS): If you don't walk faster, you will be late for school.", answers: ['Unless you walk faster, you will be late for school.'], hint: "If you don't walk → Unless you walk." },
+                        { key: 'g40', type: 'text', num: 11, prompt: "Đặt câu hỏi cho '54': There are <u class='pron-u'>54</u> ethnic groups in Viet Nam.", answers: ['How many ethnic groups are there in Viet Nam?'], hint: "Dùng How many ethnic groups are there...?" },
+                        { key: 'g41', type: 'text', num: 12, prompt: "Đặt câu hỏi cho mệnh đề 'because...': This dish is called five-coloured sticky rice <u class='pron-u'>because it has five colours</u>.", answers: ['Why is this dish called five-coloured sticky rice?'], hint: "Dùng Why is...?" }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 5. PRONUNCIATION & STRESS (33 MCQ)
+        // ---------------------------------------------------------------------
+        {
+            id: 'pron',
+            shortTitle: 'Phát âm',
+            title: 'Phát âm & Trọng âm (Pronunciation)',
+            subtitle: '33 câu trắc nghiệm • Dạng 1 (10), Dạng 2 (7), Đề số 1 (8), Đề số 2 (8)',
+            icon: 'fa-volume-high',
+            color: 'rose',
+            badgeBg: 'bg-rose-100 text-rose-700',
+            accentBg: 'bg-rose-600',
+            theoryHtml: `
+                <div class="space-y-5 text-sm text-slate-700">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-3">I. Bảng tổng hợp Phát âm (Unit 1 – Unit 6)</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-rose-50 text-rose-900">
+                                        <th class="p-2.5 border border-rose-100">Unit</th>
+                                        <th class="p-2.5 border border-rose-100">Chủ điểm</th>
+                                        <th class="p-2.5 border border-rose-100">Ví dụ tiêu biểu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="p-2.5 border border-slate-200 font-semibold">Unit 1</td><td class="p-2.5 border border-slate-200">/ʊ/ & /uː/</td><td class="p-2.5 border border-slate-200">/ʊ/: cook, foot, could &nbsp;|&nbsp; /uː/: food, June, soup, new</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-semibold">Unit 2</td><td class="p-2.5 border border-slate-200">/ə/ & /ɪ/</td><td class="p-2.5 border border-slate-200">/ə/: about, doctor &nbsp;|&nbsp; /ɪ/: begin, village, build</td></tr>
+                                    <tr><td class="p-2.5 border border-slate-200 font-semibold">Unit 3</td><td class="p-2.5 border border-slate-200">/ʊə/ & /ɔɪ/</td><td class="p-2.5 border border-slate-200">/ʊə/: tour, poor, moor &nbsp;|&nbsp; /ɔɪ/: boy, voice, enjoy</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-semibold">Unit 4</td><td class="p-2.5 border border-slate-200">/k/ & /ɡ/</td><td class="p-2.5 border border-slate-200">/k/: look, character, class &nbsp;|&nbsp; /ɡ/: gather, good, gong</td></tr>
+                                    <tr><td class="p-2.5 border border-slate-200 font-semibold">Unit 5</td><td class="p-2.5 border border-slate-200">/n/ & /ŋ/</td><td class="p-2.5 border border-slate-200">/n/: no, know, net &nbsp;|&nbsp; /ŋ/: sting, pink, bank, song</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-semibold">Unit 6</td><td class="p-2.5 border border-slate-200">/br/ & /pr/</td><td class="p-2.5 border border-slate-200">/br/: brown, bread &nbsp;|&nbsp; /pr/: pray, practice, present</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">II. Quy tắc Trọng âm (2 và 3 âm tiết)</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>2 âm tiết:</strong> Danh từ & Tính từ thường nhấn âm 1 (<em>'custom, 'ethnic</em>). Động từ thường nhấn âm 2 (<em>en'joy, pre'serve</em>). Ngoại lệ: <em>u'nique, bam'boo</em>.</li>
+                            <li><strong>3 âm tiết:</strong> Đuôi <em>-ment, -ing, -ure</em> giữ nguyên trọng âm gốc (<em>'offering, 'ornament</em>). Hậu tố <em>-ian, -ion, -ic</em> nhấn âm ngay trước nó.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            sections: [
+                {
+                    id: 'p1',
+                    tabLabel: 'Dạng 1: Phát âm (10)',
+                    title: 'Dạng 1: Chọn từ có phần gạch chân phát âm khác',
+                    questions: [
+                        { key: 'p1', type: 'mcq', num: 1, prompt: 'Find the word with a different underlined sound:', options: ['A. t<u class="pron-u">oo</u>l', 'B. f<u class="pron-u">oo</u>d', 'C. n<u class="pron-u">oo</u>n', 'D. c<u class="pron-u">oo</u>k'], answer: 3, hint: 'cook /kʊk/ (/ʊ/); các từ còn lại /uː/ (tool /tuːl/, food /fuːd/, noon /nuːn/).' },
+                        { key: 'p2', type: 'mcq', num: 2, prompt: 'Find the word with a different underlined sound:', options: ['A. tr<u class="pron-u">u</u>th', 'B. b<u class="pron-u">u</u>ll', 'C. r<u class="pron-u">u</u>de', 'D. J<u class="pron-u">u</u>ne'], answer: 1, hint: 'bull /bʊl/ (/ʊ/); các từ còn lại /uː/ (truth /truːθ/, rude /ruːd/, June /dʒuːn/).' },
+                        { key: 'p3', type: 'mcq', num: 3, prompt: 'Find the word with a different underlined sound:', options: ['A. bl<u class="pron-u">ew</u>', 'B. n<u class="pron-u">ew</u>', 'C. s<u class="pron-u">ew</u>', 'D. dr<u class="pron-u">ew</u>'], answer: 2, hint: 'sew /səʊ/; các từ còn lại chứa /uː/ (blew /bluː/, new /njuː/, drew /druː/).' },
+                        { key: 'p4', type: 'mcq', num: 4, prompt: 'Find the word with a different underlined sound:', options: ['A. c<u class="pron-u">ou</u>ld', 'B. gr<u class="pron-u">ou</u>p', 'C. w<u class="pron-u">oo</u>d', 'D. f<u class="pron-u">oo</u>t'], answer: 1, hint: 'group /ɡruːp/ (/uː/); các từ còn lại /ʊ/ (could /kʊd/, wood /wʊd/, foot /fʊt/).' },
+                        { key: 'p5', type: 'mcq', num: 5, prompt: 'Find the word with a different underlined sound:', options: ['A. an<u class="pron-u">c</u>estor', 'B. <u class="pron-u">a</u>verage', 'C. <u class="pron-u">a</u>live', 'D. <u class="pron-u">a</u>sh'], answer: 0, hint: 'ancestor phát âm chữ c là /s/ (/ˈænsestə/).' },
+                        { key: 'p6', type: 'mcq', num: 6, prompt: 'Find the word with a different underlined sound:', options: ['A. an<u class="pron-u">g</u>er', 'B. <u class="pron-u">g</u>ather', 'C. re<u class="pron-u">g</u>ion', 'D. <u class="pron-u">g</u>uilty'], answer: 2, hint: 'region /ˈriːdʒən/ (g = /dʒ/); các từ còn lại g = /ɡ/.' },
+                        { key: 'p7', type: 'mcq', num: 7, prompt: 'Find the word with a different underlined sound:', options: ['A. pi<u class="pron-u">n</u>k', 'B. a<u class="pron-u">n</u>ger', 'C. ba<u class="pron-u">n</u>k', 'D. la<u class="pron-u">n</u>d'], answer: 3, hint: 'land /lænd/ (n = /n/); các từ còn lại n trước k/g = /ŋ/ (pink /pɪŋk/, bank /bæŋk/).' },
+                        { key: 'p8', type: 'mcq', num: 8, prompt: 'Find the word with a different underlined sound:', options: ['A. <u class="pron-u">ch</u>emistry', 'B. <u class="pron-u">ch</u>aracter', 'C. te<u class="pron-u">ch</u>nique', 'D. <u class="pron-u">ch</u>ampagne'], answer: 3, hint: 'champagne /ʃæmˈpeɪn/ (ch = /ʃ/); các từ còn lại ch = /k/.' },
+                        { key: 'p9', type: 'mcq', num: 9, prompt: 'Find the word with a different underlined sound:', options: ['A. t<u class="pron-u">oy</u>', 'B. b<u class="pron-u">oy</u>', 'C. enj<u class="pron-u">oy</u>', 'D. c<u class="pron-u">oo</u>l'], answer: 3, hint: 'cool /kuːl/ (/uː/); các từ còn lại /ɔɪ/ (toy, boy, enjoy).' },
+                        { key: 'p10', type: 'mcq', num: 10, prompt: 'Find the word with a different underlined sound:', options: ['A. b<u class="pron-u">oo</u>r', 'B. m<u class="pron-u">oo</u>r', 'C. c<u class="pron-u">oo</u>l', 'D. p<u class="pron-u">oo</u>r'], answer: 2, hint: 'cool /kuːl/ (/uː/); các từ còn lại chứa /ʊə/ (boor, moor, poor).' }
+                    ]
+                },
+                {
+                    id: 'p2',
+                    tabLabel: 'Dạng 2: Trọng âm (7)',
+                    title: 'Dạng 2: Chọn từ có vị trí trọng âm khác',
+                    questions: [
+                        { key: 'p11', type: 'mcq', num: 1, prompt: 'Choose the word that differs in primary stress:', options: ['A. bamboo', 'B. custom', 'C. diverse', 'D. preserve'], answer: 1, hint: 'custom /ˈkʌstəm/ (âm 1). Các từ còn lại âm 2: bamboo /bæmˈbuː/, diverse /daɪˈvɜːs/, preserve /prɪˈzɜːv/.' },
+                        { key: 'p12', type: 'mcq', num: 2, prompt: 'Choose the word that differs in primary stress:', options: ['A. communal', 'B. exhibit', 'C. minority', 'D. ornament'], answer: 3, hint: 'ornament /ˈɔːnəmənt/ (âm 1). Các từ còn lại âm 2: communal, exhibit, minority.' },
+                        { key: 'p13', type: 'mcq', num: 3, prompt: 'Choose the word that differs in primary stress:', options: ['A. costume', 'B. ethnic', 'C. feature', 'D. unique'], answer: 3, hint: 'unique /juˈniːk/ (âm 2). Các từ còn lại âm 1: costume, ethnic, feature.' },
+                        { key: 'p14', type: 'mcq', num: 4, prompt: 'Choose the word that differs in primary stress:', options: ['A. enjoy', 'B. livestock', 'C. statue', 'D. poultry'], answer: 0, hint: 'enjoy /ɪnˈdʒɔɪ/ (âm 2 - động từ). Các từ còn lại danh từ 2 âm tiết nhấn âm 1.' },
+                        { key: 'p15', type: 'mcq', num: 5, prompt: 'Choose the word that differs in primary stress:', options: ['A. admire', 'B. coastal', 'C. offering', 'D. lantern'], answer: 0, hint: 'admire /ədˈmaɪə/ (âm 2). Các từ còn lại âm 1.' },
+                        { key: 'p16', type: 'mcq', num: 6, prompt: 'Choose the word that differs in primary stress:', options: ['A. contestant', 'B. reunion', 'C. offering', 'D. enjoyment'], answer: 2, hint: 'offering /ˈɒfərɪŋ/ (âm 1). Các từ còn lại âm 2.' },
+                        { key: 'p17', type: 'mcq', num: 7, prompt: 'Choose the word that differs in primary stress:', options: ['A. value', 'B. maintain', 'C. worship', 'D. bonding'], answer: 1, hint: 'maintain /meɪnˈteɪn/ (âm 2). Các từ còn lại âm 1.' }
+                    ]
+                },
+                {
+                    id: 'p3',
+                    tabLabel: 'Đề số 1 (8)',
+                    title: 'Đề ôn tập số 1 (Unit 1 – Unit 3)',
+                    questions: [
+                        { key: 'p18', type: 'mcq', num: 1, prompt: 'Phát âm khác:', options: ['A. c<u class="pron-u">ou</u>ld', 'B. s<u class="pron-u">ou</u>p', 'C. w<u class="pron-u">ou</u>ld', 'D. sh<u class="pron-u">ou</u>ld'], answer: 1, hint: 'soup /suːp/ (/uː/); còn lại /ʊ/.' },
+                        { key: 'p19', type: 'mcq', num: 2, prompt: 'Phát âm khác:', options: ['A. sch<u class="pron-u">oo</u>l', 'B. p<u class="pron-u">oo</u>l', 'C. ch<u class="pron-u">oo</u>se', 'D. l<u class="pron-u">oo</u>k'], answer: 3, hint: 'look /lʊk/ (/ʊ/); còn lại /uː/.' },
+                        { key: 'p20', type: 'mcq', num: 3, prompt: 'Phát âm khác:', options: ['A. s<u class="pron-u">u</u>gar', 'B. f<u class="pron-u">u</u>ll', 'C. l<u class="pron-u">u</u>nch', 'D. p<u class="pron-u">u</u>t'], answer: 2, hint: 'lunch /lʌntʃ/ (/ʌ/); còn lại /ʊ/.' },
+                        { key: 'p21', type: 'mcq', num: 4, prompt: 'Phát âm khác:', options: ['A. w<u class="pron-u">o</u>man', 'B. tw<u class="pron-u">o</u>', 'C. m<u class="pron-u">o</u>vie', 'D. sh<u class="pron-u">oe</u>'], answer: 0, hint: 'woman /ˈwʊmən/ (/ʊ/); còn lại /uː/.' },
+                        { key: 'p22', type: 'mcq', num: 5, prompt: 'Trọng âm khác:', options: ['A. addict', 'B. affect', 'C. balance', 'D. decide'], answer: 2, hint: 'balance /ˈbæləns/ (âm 1); affect /əˈfekt/, decide /dɪˈsaɪd/ (âm 2).' },
+                        { key: 'p23', type: 'mcq', num: 6, prompt: 'Trọng âm khác:', options: ['A. virtual', 'B. data', 'C. harmful', 'D. exist'], answer: 3, hint: 'exist /ɪɡˈzɪst/ (âm 2); còn lại âm 1.' },
+                        { key: 'p24', type: 'mcq', num: 7, prompt: 'Trọng âm khác:', options: ['A. improve', 'B. leisure', 'C. message', 'D. muscle'], answer: 0, hint: 'improve /ɪmˈpruːv/ (âm 2); còn lại âm 1.' },
+                        { key: 'p25', type: 'mcq', num: 8, prompt: 'Trọng âm khác:', options: ['A. organize', 'B. solution', 'C. melody', 'D. socialize'], answer: 1, hint: 'solution /səˈluːʃn/ (âm 2); còn lại âm 1.' }
+                    ]
+                },
+                {
+                    id: 'p4',
+                    tabLabel: 'Đề số 2 (8)',
+                    title: 'Đề ôn tập số 2 (Unit 4 – Unit 6)',
+                    questions: [
+                        { key: 'p26', type: 'mcq', num: 1, prompt: 'Phát âm khác:', options: ['A. l<u class="pron-u">oo</u>k', 'B. b<u class="pron-u">oo</u>k', 'C. <u class="pron-u">k</u>now', 'D. l<u class="pron-u">o</u>ck'], answer: 2, hint: 'know /nəʊ/ (k câm, âm /əʊ/).' },
+                        { key: 'p27', type: 'mcq', num: 2, prompt: 'Phát âm khác:', options: ['A. <u class="pron-u">c</u>at', 'B. <u class="pron-u">c</u>entre', 'C. <u class="pron-u">c</u>arrot', 'D. <u class="pron-u">c</u>opy'], answer: 1, hint: 'centre /ˈsentə/ (c = /s/); còn lại c = /k/.' },
+                        { key: 'p28', type: 'mcq', num: 3, prompt: 'Phát âm khác:', options: ['A. <u class="pron-u">ch</u>eck', 'B. <u class="pron-u">ch</u>ange', 'C. s<u class="pron-u">ch</u>olarship', 'D. <u class="pron-u">ch</u>urch'], answer: 2, hint: 'scholarship /ˈskɒləʃɪp/ (ch = /k/); còn lại ch = /tʃ/.' },
+                        { key: 'p29', type: 'mcq', num: 4, prompt: 'Phát âm khác:', options: ['A. <u class="pron-u">g</u>ymnastics', 'B. <u class="pron-u">g</u>oal', 'C. <u class="pron-u">g</u>irl', 'D. <u class="pron-u">g</u>ift'], answer: 0, hint: 'gymnastics /dʒɪmˈnæstɪks/ (g = /dʒ/); còn lại g = /ɡ/.' },
+                        { key: 'p30', type: 'mcq', num: 5, prompt: 'Trọng âm khác:', options: ['A. bamboo', 'B. custom', 'C. diverse', 'D. preserve'], answer: 1, hint: 'custom /ˈkʌstəm/ (âm 1); còn lại âm 2.' },
+                        { key: 'p31', type: 'mcq', num: 6, prompt: 'Trọng âm khác:', options: ['A. communal', 'B. exhibit', 'C. minority', 'D. ornament'], answer: 3, hint: 'ornament /ˈɔːnəmənt/ (âm 1); còn lại âm 2.' },
+                        { key: 'p32', type: 'mcq', num: 7, prompt: 'Trọng âm khác:', options: ['A. costume', 'B. ethnic', 'C. feature', 'D. unique'], answer: 3, hint: 'unique /juˈniːk/ (âm 2); còn lại âm 1.' },
+                        { key: 'p33', type: 'mcq', num: 8, prompt: 'Trọng âm khác:', options: ['A. enjoy', 'B. livestock', 'C. statue', 'D. lantern'], answer: 0, hint: 'enjoy /ɪnˈdʒɔɪ/ (âm 2); còn lại âm 1.' }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 6. MOCK EXAM 1 (40 MCQ · 45 min · Scale 10)
+        // ---------------------------------------------------------------------
+        {
+            id: 'exam1',
+            isExam: true,
+            durationSec: 2700,
+            shortTitle: 'Đề thi thử 1',
+            title: 'Đề kiểm tra thử số 1 — Học kỳ I',
+            subtitle: '40 câu trắc nghiệm • 45 phút • Thang điểm 10 • Đầy đủ 6 phần kỹ năng',
+            icon: 'fa-file-signature',
+            color: 'teal',
+            badgeBg: 'bg-teal-100 text-teal-800',
+            accentBg: 'bg-teal-600',
+            sections: [
+                {
+                    id: 'e1_p1', tabLabel: '1. Phát âm (4)', title: 'Phần 1. Pronunciation (Phát âm & Trọng âm — 4 câu)',
+                    questions: [
+                        { key: 'e1_q1', type: 'mcq', num: 1, tag: 'Unit 1 · /ʊ/ & /uː/', prompt: 'Chọn từ có phần gạch chân phát âm khác:', options: ['A. c<u class="pron-u">oo</u>k', 'B. g<u class="pron-u">oo</u>d', 'C. f<u class="pron-u">oo</u>d', 'D. w<u class="pron-u">oo</u>d'], answer: 2, hint: '<strong>Dịch:</strong> A. cook (nấu ăn), B. good (tốt), C. food (thức ăn), D. wood (gỗ).<br><strong>Quy tắc:</strong> "oo" trước k/d thường đọc /ʊ/. Riêng food /fuːd/ đọc /uː/.' },
+                        { key: 'e1_q2', type: 'mcq', num: 2, tag: 'Unit 5 · /n/ & /ŋ/', prompt: 'Chọn từ có phần gạch chân phát âm khác:', options: ['A. la<u class="pron-u">n</u>tern', 'B. mo<u class="pron-u">n</u>k', 'C. thi<u class="pron-u">n</u>k', 'D. ba<u class="pron-u">n</u>k'], answer: 0, hint: '<strong>Dịch:</strong> A. lantern (đèn lồng), B. monk (nhà sư), C. think (suy nghĩ), D. bank (ngân hàng).<br><strong>Quy tắc:</strong> Chữ "n" trước "k" đọc /ŋ/. Trong lantern đọc /n/.' },
+                        { key: 'e1_q3', type: 'mcq', num: 3, tag: 'Unit 2 · Trọng âm 2 âm tiết', prompt: 'Chọn từ có trọng âm khác:', options: ['A. harvest', 'B. orchard', 'C. enjoy', 'D. custom'], answer: 2, hint: '<strong>Dịch:</strong> A. harvest (vụ mùa), B. orchard (vườn quả), C. enjoy (thích thú), D. custom (phong tục).<br><strong>Quy tắc:</strong> Danh từ 2 âm tiết nhấn âm 1; động từ enjoy /ɪnˈdʒɔɪ/ nhấn âm 2.' },
+                        { key: 'e1_q4', type: 'mcq', num: 4, tag: 'Unit 4–5 · Trọng âm 3 âm tiết', prompt: 'Chọn từ có trọng âm khác:', options: ['A. tradition', 'B. festival', 'C. minority', 'D. reunion'], answer: 1, hint: '<strong>Dịch:</strong> A. tradition (truyền thống), B. festival (lễ hội), C. minority (thiểu số), D. reunion (đoàn tụ).<br><strong>Quy tắc:</strong> Đuôi -ion/-ity nhấn âm trước nó (âm 2). festival /ˈfestɪvl/ nhấn âm 1.' }
+                    ]
+                },
+                {
+                    id: 'e1_p2', tabLabel: '2. Giao tiếp (4)', title: 'Phần 2. Communicative Exchanges (Giao tiếp — 4 câu)',
+                    questions: [
+                        { key: 'e1_q5', type: 'mcq', num: 5, tag: 'Mời & Đáp lời mời', prompt: 'Minh: "Would you like to go to the cooking club with me this Sunday?"<br>Lan: "______. I love making new dishes."', options: ["A. No, I don't think so", "B. Yes, I'd love to", "C. That's very kind of you to say so", "D. I'm afraid I'm busy"], answer: 1, hint: '<strong>Dịch:</strong> Minh mời Lan đi CLB nấu ăn. Vế sau Lan nói thích làm món mới → đồng ý lịch sự dùng "Yes, I\'d love to".' },
+                        { key: 'e1_q6', type: 'mcq', num: 6, tag: 'Đáp lại lời khen', prompt: 'Tom: "Look at those terraced fields in Mu Cang Chai! How picturesque they are!"<br>Nam: "______. Many tourists come here to take photos every autumn."', options: ["A. I'm glad you like it", 'B. Never mind', "C. You're welcome", "D. That's a bad idea"], answer: 0, hint: '<strong>Dịch:</strong> Tom khen ruộng bậc thang đẹp như tranh vẽ. Nam đáp lại lời khen: "I\'m glad you like it."' },
+                        { key: 'e1_q7', type: 'mcq', num: 7, tag: 'Đưa ra lời khuyên', prompt: 'Mai: "I feel really stressed because I have too much homework and an exam tomorrow."<br>Hoa: "______"', options: ['A. Congratulations on your exam!', "B. You shouldn't spend all night studying. Take a short break.", 'C. How often do you do your homework?', "D. Yes, I'd love to help you."], answer: 1, hint: '<strong>Dịch:</strong> Mai thấy căng thẳng vì bài tập & thi cử → Hoa khuyên không nên thức cả đêm và hãy nghỉ ngơi.' },
+                        { key: 'e1_q8', type: 'mcq', num: 8, tag: 'Phong tục & Lời khuyên', prompt: 'Peter: "What should I do when visiting a Vietnamese family at Tet?"<br>Linh: "______. It shows respect to the hosts."', options: ["A. You shouldn't bring any gifts", 'B. You should greet the elders first and wish them good health', 'C. Not at all, go ahead', 'D. Thank you for inviting me'], answer: 1, hint: '<strong>Dịch:</strong> Hỏi nên làm gì khi thăm gia đình Việt dịp Tết → nên chào người lớn trước và chúc sức khỏe.' }
+                    ]
+                },
+                {
+                    id: 'e1_p3', tabLabel: '3. Từ vựng (6)', title: 'Phần 3. Vocabulary (Từ vựng Unit 1–6 — 6 câu)',
+                    questions: [
+                        { key: 'e1_q9', type: 'mcq', num: 9, tag: 'Unit 1 · Leisure Time', prompt: 'My sister is really ______ on doing DIY because she enjoys making handmade gifts for her friends.', options: ['A. interested', 'B. fond', 'C. keen', 'D. crazy'], answer: 2, hint: 'Cụm cố định: <strong>be keen on + V-ing</strong> (interested in, fond of, crazy about).' },
+                        { key: 'e1_q10', type: 'mcq', num: 10, tag: 'Unit 2 · Countryside', prompt: 'During ______ time, farmers work from early morning until late afternoon to gather the crops with a combine harvester.', options: ['A. harvest', 'B. orchard', 'C. cattle', 'D. scenery'], answer: 0, hint: 'Dịch: Vào mùa gặt (<strong>harvest time</strong>), nông dân thu hoạch mùa màng.' },
+                        { key: 'e1_q11', type: 'mcq', num: 11, tag: 'Unit 3 · Teenagers', prompt: 'Many teenagers experience ______ from their friends to wear trendy clothes or get high grades.', options: ['A. notification', 'B. peer pressure', 'C. school club', 'D. discussion'], answer: 1, hint: 'Áp lực từ bạn bè cùng lứa tuổi = <strong>peer pressure</strong>.' },
+                        { key: 'e1_q12', type: 'mcq', num: 12, tag: 'Unit 4 · Ethnic Groups', prompt: 'The Rong house is the largest and tallest ______ house in a Bahnar village, where villagers gather for important events.', options: ['A. stilt', 'B. terraced', 'C. communal', 'D. wooden'], answer: 2, hint: 'Nhà Rông là nhà sinh hoạt cộng đồng = <strong>communal house</strong>.' },
+                        { key: 'e1_q13', type: 'mcq', num: 13, tag: 'Unit 5 · Customs', prompt: 'Vietnamese people have a long-standing tradition of ______ their ancestors, especially on death anniversaries and Tet.', options: ['A. worshipping', 'B. admiring', 'C. chasing', 'D. greeting'], answer: 0, hint: 'Cụm cố định: <strong>worship ancestors</strong> (thờ cúng tổ tiên).' },
+                        { key: 'e1_q14', type: 'mcq', num: 14, tag: 'Unit 6 · Lifestyles', prompt: 'In Alaska, people still use a ______ pulled by huskies to travel across the snow-covered land in winter.', options: ['A. street food', 'B. dogsled', 'C. tribal dance', 'D. lifestyle'], answer: 1, hint: 'Xe trượt tuyết do chó kéo ở Alaska = <strong>dogsled</strong>.' }
+                    ]
+                },
+                {
+                    id: 'e1_p4', tabLabel: '4. Ngữ pháp (8)', title: 'Phần 4. Grammar (Ngữ pháp trọng tâm — 8 câu)',
+                    questions: [
+                        { key: 'e1_q15', type: 'mcq', num: 15, tag: 'Quantifiers', prompt: "There isn't ______ sticky rice left in the kitchen, so we need to buy some more for the festival.", options: ['A. many', 'B. much', 'C. a few', 'D. some'], answer: 1, hint: 'sticky rice không đếm được + câu phủ định → dùng <strong>much</strong>.' },
+                        { key: 'e1_q16', type: 'mcq', num: 16, tag: 'Quantifiers', prompt: 'Only ______ ethnic minority children in this remote village can afford to buy new computers for online learning.', options: ['A. a little', 'B. much', 'C. a few', 'D. any'], answer: 2, hint: 'children là danh từ đếm được số nhiều, câu khẳng định → <strong>a few</strong>.' },
+                        { key: 'e1_q17', type: 'mcq', num: 17, tag: 'Zero Article', prompt: 'My father usually goes to work by ______ motorbike, but today he is taking ______ bus because it is raining.', options: ['A. Ø / the', 'B. the / Ø', 'C. a / Ø', 'D. the / a'], answer: 0, hint: 'by + phương tiện (Ø); take the bus (the).' },
+                        { key: 'e1_q18', type: 'mcq', num: 18, tag: 'Zero Article', prompt: 'In Viet Nam, ______ Tet is the most important festival of ______ year when families reunite.', options: ['A. the / a', 'B. Ø / the', 'C. a / the', 'D. the / Ø'], answer: 1, hint: 'Trước tên ngày lễ Tet không dùng mạo từ (Ø); "of the year" dùng the.' },
+                        { key: 'e1_q19', type: 'mcq', num: 19, tag: 'Conditional Type 1', prompt: 'If we ______ traditional crafts like weaving and pottery, future generations will still know about our culture.', options: ['A. preserve', 'B. preserved', 'C. will preserve', 'D. are preserving'], answer: 0, hint: 'ĐK loại 1: If + HTĐ (<strong>preserve</strong>), TLĐ (will know).' },
+                        { key: 'e1_q20', type: 'mcq', num: 20, tag: 'Unless', prompt: "You won't pass the English speaking test ______ you practise speaking with your friends every day.", options: ['A. if', 'B. unless', 'C. when', 'D. because'], answer: 1, hint: 'Trừ khi bạn luyện nói mỗi ngày → <strong>unless</strong>.' },
+                        { key: 'e1_q21', type: 'mcq', num: 21, tag: 'Wh-questions', prompt: '"______ ethnic groups are there in Viet Nam?" — "There are 54 ethnic groups."', options: ['A. How much', 'B. How often', 'C. How many', 'D. How long'], answer: 2, hint: 'Hỏi số lượng danh từ đếm được số nhiều "ethnic groups" → <strong>How many</strong>.' },
+                        { key: 'e1_q22', type: 'mcq', num: 22, tag: 'Wh-questions', prompt: '"______ does the Ede\'s Gong Festival take place?" — "It usually takes place in March every year."', options: ['A. Where', 'B. When', 'C. Why', 'D. Whose'], answer: 1, hint: 'Trả lời mốc thời gian "in March every year" → <strong>When</strong>.' }
+                    ]
+                },
+                {
+                    id: 'e1_p5', tabLabel: '5. Viết câu (8)', title: 'Phần 5. Writing (Viết lại & Kết hợp câu trắc nghiệm — 8 câu)',
+                    questions: [
+                        { key: 'e1_q23', type: 'mcq', num: 23, tag: 'So sánh trạng từ', prompt: '<strong>Hung drives more carefully than Tuan does.</strong>', options: ['A. Tuan drives more carelessly than Hung does.', 'B. Tuan drives as carefully as Hung does.', "C. Hung doesn't drive as carefully as Tuan does.", 'D. Tuan drives more carefully than Hung does.'], answer: 0, hint: 'Hùng lái cẩn thận hơn Tuấn = Tuấn lái bất cẩn hơn Hùng (more carelessly).' },
+                        { key: 'e1_q24', type: 'mcq', num: 24, tag: 'So sánh trạng từ', prompt: '<strong>Farmers / harvest / rice / fast / today / than / they / did / in / past / .</strong>', options: ['A. Farmers harvest rice more fastly today than they did in the past.', 'B. Farmers harvest rice faster today than they did in the past.', 'C. Farmers harvest rice fastest today than they did in the past.', 'D. Farmers harvest rice more fast today than they did in the past.'], answer: 1, hint: 'fast là trạng từ ngắn → so sánh hơn là <strong>faster</strong> (không thêm -ly).' },
+                        { key: 'e1_q25', type: 'mcq', num: 25, tag: 'Từ nối', prompt: "<strong>Mai wanted to join the chess club. She didn't have enough free time.</strong>", options: ["A. Mai wanted to join the chess club, so she didn't have enough free time.", "B. Mai wanted to join the chess club; therefore, she didn't have enough free time.", "C. Mai wanted to join the chess club; however, she didn't have enough free time.", "D. Mai wanted to join the chess club, or she didn't have enough free time."], answer: 2, hint: 'Hai vế tương phản → dùng <strong>; however,</strong>.' },
+                        { key: 'e1_q26', type: 'mcq', num: 26, tag: 'Từ nối', prompt: '<strong>Phong stayed up late playing games, so he felt sleepy in class this morning.</strong>', options: ['A. Phong stayed up late playing games; however, he felt sleepy in class this morning.', 'B. Phong stayed up late playing games; therefore, he felt sleepy in class this morning.', 'C. Phong stayed up late playing games, but he felt sleepy in class this morning.', 'D. Phong stayed up late playing games, or he felt sleepy in class this morning.'], answer: 1, hint: ', so = ; therefore, (chỉ kết quả).' },
+                        { key: 'e1_q27', type: 'mcq', num: 27, tag: 'Đặt câu hỏi', prompt: '<strong>The Thai people hold their traditional festival <u class="pron-u">once a year</u>.</strong>', options: ['A. How long do the Thai people hold their traditional festival?', 'B. How many times did the Thai people hold their traditional festival?', 'C. How often do the Thai people hold their traditional festival?', 'D. When do the Thai people hold their traditional festival?'], answer: 2, hint: 'once a year (tần suất) → hỏi bằng <strong>How often</strong>.' },
+                        { key: 'e1_q28', type: 'mcq', num: 28, tag: 'Đặt câu hỏi', prompt: '<strong>Visitors can see <u class="pron-u">a lot of colourful costumes</u> at the ethnic museum.</strong>', options: ['A. What can visitors see at the ethnic museum?', 'B. Where can visitors see a lot of colourful costumes?', 'C. Which museum can visitors see colourful costumes?', 'D. Who can see a lot of colourful costumes at the ethnic museum?'], answer: 0, hint: 'Hỏi tân ngữ chỉ vật → <strong>What can visitors see...?</strong>' },
+                        { key: 'e1_q29', type: 'mcq', num: 29, tag: 'Unless', prompt: '<strong>Hurry up, or you will miss the last bus to the countryside.</strong>', options: ['A. If you hurry up, you will miss the last bus to the countryside.', "B. If you don't hurry up, you won't miss the last bus to the countryside.", 'C. Unless you hurry up, you will miss the last bus to the countryside.', "D. If you hurried up, you wouldn't miss the last bus to the countryside."], answer: 2, hint: 'Mệnh lệnh, or... = Unless + S + V(khẳng định)...' },
+                        { key: 'e1_q30', type: 'mcq', num: 30, tag: 'If / Unless', prompt: "<strong>If it doesn't rain tomorrow, we will have a picnic by the river.</strong>", options: ['A. Unless it rains tomorrow, we will have a picnic by the river.', "B. Unless it doesn't rain tomorrow, we will have a picnic by the river.", "C. Unless it rains tomorrow, we won't have a picnic by the river.", 'D. If it rains tomorrow, we will have a picnic by the river.'], answer: 0, hint: "If it doesn't rain = Unless it rains." }
+                    ]
+                },
+                {
+                    id: 'e1_p6', tabLabel: '6. Đọc hiểu (10)', title: 'Phần 6. Reading (Cloze text & Đọc hiểu — 10 câu)',
+                    passages: [
+                        {
+                            title: 'Bài đọc 1: Life and Traditions in a Vietnamese Village (Câu 31–35)',
+                            text: "Every year, before Tet arrives, people in my hometown are very busy preparing for the biggest festival of the year. Families clean and decorate their houses with peach blossoms or kumquat trees to bring good luck. On New Year's Eve, many people gather at the village pagoda to pray <strong>(31)</strong> ______ health and happiness for their loved ones. In the morning of the first day of Tet, children put on their new clothes and greet their grandparents. In return, they receive lucky money in red envelopes, which is a symbol of good fortune. During Tet, people avoid sweeping the floor on the first day because they believe doing so will sweep away <strong>(32)</strong> ______ luck. Besides Tet, villagers also celebrate the mid-autumn festival and boat races in summer. Young people often take part in folk games <strong>(33)</strong> ______ tug of war and bamboo dancing. Life in the countryside is peaceful, <strong>(34)</strong> ______ villagers always welcome visitors with warm smiles. If you visit our village during the festival season, you <strong>(35)</strong> ______ unforgettable memories of our rich traditions.",
+                            questions: [
+                                { key: 'e1_q31', type: 'mcq', num: 31, prompt: 'Blank (31):', options: ['A. for', 'B. on', 'C. at', 'D. with'], answer: 0, hint: 'Cụm cố định: <strong>pray for + N</strong> (cầu nguyện cho điều gì).' },
+                                { key: 'e1_q32', type: 'mcq', num: 32, prompt: 'Blank (32):', options: ['A. many', 'B. a few', 'C. Ø', 'D. an'], answer: 2, hint: 'luck không đếm được, nghĩa chung → Zero article (<strong>Ø</strong>).' },
+                                { key: 'e1_q33', type: 'mcq', num: 33, prompt: 'Blank (33):', options: ['A. such as', 'B. because of', 'C. instead of', 'D. in spite of'], answer: 0, hint: 'Liệt kê ví dụ cho folk games → <strong>such as</strong>.' },
+                                { key: 'e1_q34', type: 'mcq', num: 34, prompt: 'Blank (34):', options: ['A. or', 'B. and', 'C. however', 'D. because'], answer: 1, hint: 'Hai vế tích cực song song, đứng sau dấu phẩy → <strong>and</strong>.' },
+                                { key: 'e1_q35', type: 'mcq', num: 35, prompt: 'Blank (35):', options: ['A. had', 'B. have', 'C. will have', 'D. would have'], answer: 2, hint: 'ĐK loại 1: If you visit..., you <strong>will have</strong>...' }
+                            ]
+                        },
+                        {
+                            title: 'Bài đọc 2: Digital Learning and Teen Lifestyles (Câu 36–40)',
+                            text: "Today, online learning has become a popular part of many teenagers' lifestyles. Instead of travelling to extra classes in heavy traffic, students can join virtual lessons from home using a laptop or tablet. This modern way of studying helps them save time and access rich learning materials such as videos, quizzes, and interactive exercises. However, studying online all day also brings several challenges. Many students spend too many hours staring at screens, which can cause eye strain and tiredness. Without face-to-face interaction with teachers and classmates, some teenagers feel lonely or lose concentration easily. In addition, social media notifications often distract them while they are doing homework. To maintain a healthy lifestyle, experts advise teenagers to balance their screen time with outdoor leisure activities. For example, playing badminton, cycling in the park, or helping parents with gardening can help students relax and stay fit. If teenagers manage their time wisely, technology will become a powerful tool rather than a source of stress.",
+                            questions: [
+                                { key: 'e1_q36', type: 'mcq', num: 36, prompt: 'What is the passage mainly about?', options: ['A. The history of computers in Vietnamese schools', 'B. Benefits, challenges, and healthy habits in online learning', 'C. Why students should stop using laptops and tablets', 'D. The best outdoor sports for teenagers in summer'], answer: 1, hint: 'Cả 3 đoạn lần lượt nói về lợi ích, thách thức và thói quen cân bằng khi học online.' },
+                                { key: 'e1_q37', type: 'mcq', num: 37, prompt: 'According to paragraph 1, what is one advantage of online learning?', options: ['A. Students never have to do any homework.', 'B. Students can avoid heavy traffic and save time.', 'C. Students always get higher scores than in class.', 'D. Students can talk face-to-face with all their friends.'], answer: 1, hint: 'Đoạn 1: "Instead of travelling to extra classes in heavy traffic... helps them save time."' },
+                                { key: 'e1_q38', type: 'mcq', num: 38, prompt: 'The word "them" in paragraph 2 refers to ______.', options: ['A. social media notifications', 'B. teachers and classmates', 'C. teenagers / students', 'D. interactive exercises'], answer: 2, hint: 'Thông báo mạng xã hội làm xao nhãng <strong>teenagers / students</strong>.' },
+                                { key: 'e1_q39', type: 'mcq', num: 39, prompt: 'Which of the following is NOT mentioned as a challenge of studying online?', options: ['A. Eye strain and tiredness from screens', 'B. Feeling lonely without face-to-face interaction', 'C. Getting distracted by social media notifications', 'D. Paying high fees for internet connection'], answer: 3, hint: 'A, B, C đều có ở đoạn 2; D (phí internet cao) không xuất hiện.' },
+                                { key: 'e1_q40', type: 'mcq', num: 40, prompt: 'What can be inferred from the last paragraph?', options: ['A. Teenagers should spend all their free time playing video games.', 'B. Outdoor activities are not useful for online learners.', 'C. Good time management helps teenagers benefit from technology without stress.', 'D. Experts want students to give up online learning completely.'], answer: 2, hint: 'Câu cuối: nếu quản lý thời gian khôn ngoan, công nghệ sẽ trở thành công cụ đắc lực thay vì gây áp lực.' }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 7. MOCK EXAM 2 (28 MCQ + 12 Writing · 60 min · Scale 10)
+        // ---------------------------------------------------------------------
+        {
+            id: 'exam2',
+            isExam: true,
+            durationSec: 3600,
+            shortTitle: 'Đề thi thử 2',
+            title: 'Đề kiểm tra thử số 2 — Học kỳ I',
+            subtitle: '28 trắc nghiệm + 12 tự luận • 60 phút • Thang điểm 10 • Biển báo SVG trực quan',
+            icon: 'fa-clipboard-check',
+            color: 'sky',
+            badgeBg: 'bg-sky-100 text-sky-800',
+            accentBg: 'bg-sky-600',
+            sections: [
+                {
+                    id: 'e2_p1', tabLabel: '1. Phát âm (4)', title: 'Part 1. Pronunciation (4 câu — 1,00 điểm)',
+                    questions: [
+                        { key: 'e2_q1', type: 'mcq', num: 1, prompt: 'Choose the word whose underlined part is pronounced differently:', options: ['A. c<u class="pron-u">oo</u>k', 'B. w<u class="pron-u">oo</u>d', 'C. p<u class="pron-u">oo</u>l', 'D. g<u class="pron-u">oo</u>d'], answer: 2, hint: 'cook, wood, good đọc /ʊ/; pool /puːl/ đọc /uː/.' },
+                        { key: 'e2_q2', type: 'mcq', num: 2, prompt: 'Choose the word whose underlined part is pronounced differently:', options: ['A. <u class="pron-u">ch</u>emistry', 'B. <u class="pron-u">ch</u>ildhood', 'C. <u class="pron-u">ch</u>oice', 'D. <u class="pron-u">ch</u>eerful'], answer: 0, hint: 'chemistry /ˈkemɪstri/ (ch = /k/); còn lại /tʃ/.' },
+                        { key: 'e2_q3', type: 'mcq', num: 3, prompt: 'Choose the word that has a different stress pattern:', options: ['A. custom', 'B. harvest', 'C. reduce', 'D. village'], answer: 2, hint: 'reduce /rɪˈdjuːs/ (động từ nhấn âm 2); còn lại danh từ âm 1.' },
+                        { key: 'e2_q4', type: 'mcq', num: 4, prompt: 'Choose the word that has a different stress pattern:', options: ['A. festival', 'B. teenager', 'C. tradition', 'D. cultural'], answer: 2, hint: 'tradition /trəˈdɪʃn/ (đuôi -tion nhấn âm 2); còn lại âm 1.' }
+                    ]
+                },
+                {
+                    id: 'e2_p2', tabLabel: '2. Giao tiếp (2)', title: 'Part 2. Communicative Exchanges (2 câu — 0,50 điểm)',
+                    questions: [
+                        { key: 'e2_q5', type: 'mcq', num: 5, prompt: 'Nam: "I often feel tired because I spend too much time on social media."<br>Hoa: "______"', options: ["A. You're right. Social media is very popular.", "B. If I were you, I'd limit my screen time and play sports.", 'C. No problem. I can help you log in right now.', "D. I'm sure it will rain heavily tomorrow."], answer: 1, hint: 'Đưa ra lời khuyên: "If I were you, I\'d limit my screen time..."' },
+                        { key: 'e2_q6', type: 'mcq', num: 6, prompt: 'Mai: "Do you think traditional festivals will still be celebrated in the future?"<br>Phong: "______ People always value their cultural roots."', options: ["A. I'm not sure what time the festival starts.", 'B. Could you show me the way to the pagoda?', "C. Yes, I'm certain about that.", "D. Thank you, I'd love to come."], answer: 2, hint: 'Bày tỏ sự chắc chắn: "Yes, I\'m certain about that."' }
+                    ]
+                },
+                {
+                    id: 'e2_p3', tabLabel: '3. Từ vựng (6)', title: 'Part 3. Vocabulary (6 câu — 1,50 điểm)',
+                    questions: [
+                        { key: 'e2_q7', type: 'mcq', num: 7, prompt: 'My younger brother is very keen ______ making origami models in his free time.', options: ['A. at', 'B. on', 'C. of', 'D. with'], answer: 1, hint: 'be keen on + V-ing.' },
+                        { key: 'e2_q8', type: 'mcq', num: 8, prompt: 'During harvest time, farmers in my hometown work together to ______ rice onto the carts.', options: ['A. load', 'B. herd', 'C. plough', 'D. catch'], answer: 0, hint: 'load rice onto carts (chất lúa lên xe kéo).' },
+                        { key: 'e2_q9', type: 'mcq', num: 9, prompt: 'Many teenagers feel ______ because they have to meet high expectations from their parents and teachers.', options: ['A. enjoyable', 'B. relaxed', 'C. stressful', 'D. pressured'], answer: 3, hint: 'Chỉ cảm xúc của người: feel <strong>pressured</strong>.' },
+                        { key: 'e2_q10', type: 'mcq', num: 10, prompt: 'In the northern mountainous regions, ethnic minority groups grow rice on ______ fields to prevent soil erosion.', options: ['A. terraced', 'B. communal', 'C. wooden', 'D. vast'], answer: 0, hint: 'terraced fields (ruộng bậc thang).' },
+                        { key: 'e2_q11', type: 'mcq', num: 11, prompt: 'The ______ house (Rong house) is the centre of community activities in a Ba Na or Gia Rai village.', options: ['A. stilt', 'B. cottage', 'C. communal', 'D. detached'], answer: 2, hint: 'communal house (nhà rông / nhà sinh hoạt cộng đồng).' },
+                        { key: 'e2_q12', type: 'mcq', num: 12, prompt: "It is a long-standing Vietnamese ______ to wrap Chung cake and gather with family on Lunar New Year's Eve.", options: ['A. tradition', 'B. ceremony', 'C. greeting', 'D. offering'], answer: 0, hint: 'It is a long-standing tradition to + V.' }
+                    ]
+                },
+                {
+                    id: 'e2_p4', tabLabel: '4. Ngữ pháp (4)', title: 'Part 4. Grammar (4 câu — 1,00 điểm)',
+                    questions: [
+                        { key: 'e2_q13', type: 'mcq', num: 13, prompt: 'There are only ______ stilt houses left in this modernised village, so the local authority wants to preserve them.', options: ['A. a little', 'B. much', 'C. a few', 'D. an'], answer: 2, hint: 'stilt houses đếm được số nhiều + only → <strong>a few</strong>.' },
+                        { key: 'e2_q14', type: 'mcq', num: 14, prompt: "In Viet Nam, people often visit pagodas and temples on ______ New Year's Day to pray for good luck.", options: ['A. a', 'B. an', 'C. the', 'D. Ø'], answer: 3, hint: "Không dùng mạo từ trước tên ngày lễ New Year's Day (Ø)." },
+                        { key: 'e2_q15', type: 'mcq', num: 15, prompt: 'If the weather ______ sunny this weekend, our class will organise an outdoor picnic by the river.', options: ['A. is', 'B. will be', 'C. was', 'D. has been'], answer: 0, hint: 'ĐK loại 1: If + HTĐ (the weather → <strong>is</strong>).' },
+                        { key: 'e2_q16', type: 'mcq', num: 16, prompt: '"______ do the Thai people celebrate their New Rice Festival?" — "Usually in late September or early October."', options: ['A. Where', 'B. How often', 'C. When', 'D. How many'], answer: 2, hint: 'Hỏi mốc thời gian → <strong>When</strong>.' }
+                    ]
+                },
+                {
+                    id: 'e2_p5', tabLabel: '5. Reading (12)', title: 'Part 5. Reading (Biển báo SVG, Cloze text, Đọc hiểu — 12 câu)',
+                    passages: [
+                        {
+                            title: '5A. Biển báo nơi công cộng (Câu 17–19)',
+                            text: '',
+                            questions: [
+                                {
+                                    key: 'e2_q17', type: 'mcq', num: 17, tag: 'School Library',
+                                    prompt: `<div class="max-w-sm border-2 border-slate-900 rounded-lg overflow-hidden bg-white mb-2"><svg viewBox="0 0 360 130" class="w-full h-auto block"><rect width="360" height="30" fill="#1e3a8a"/><text x="180" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">SCHOOL LIBRARY NOTICE</text><circle cx="52" cy="80" r="26" fill="none" stroke="#dc2626" stroke-width="4"/><rect x="44" y="64" width="16" height="32" fill="none" stroke="#0f172a" stroke-width="2.5"/><line x1="34" y1="98" x2="70" y2="62" stroke="#dc2626" stroke-width="4"/><text x="96" y="72" fill="#0f172a" font-size="15" font-weight="800">SILENCE PLEASE — READING AREA</text><text x="96" y="96" fill="#475569" font-size="13" font-weight="600">Turn off mobile phone ringtones.</text></svg></div>What does this notice mean?`,
+                                    options: ['A. Students must leave their phones outside the library.', 'B. You should keep quiet and mute your phone here.', 'C. You are not allowed to borrow books from this room.', 'D. Phones can be used for making voice calls in this area.'],
+                                    answer: 1, hint: 'Silence please = keep quiet; Turn off ringtones = mute your phone.'
+                                },
+                                {
+                                    key: 'e2_q18', type: 'mcq', num: 18, tag: 'Ecological Park',
+                                    prompt: `<div class="max-w-sm border-2 border-slate-900 rounded-lg overflow-hidden bg-slate-50 mb-2"><svg viewBox="0 0 360 130" class="w-full h-auto block"><rect width="360" height="30" fill="#dc2626"/><text x="180" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ECOLOGICAL PARK RULE</text><polygon points="52,48 78,102 26,102" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/><text x="52" y="94" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="800">!</text><text x="96" y="72" fill="#0f172a" font-size="15" font-weight="800">DO NOT PICK WILDFLOWERS</text><text x="96" y="96" fill="#0f172a" font-size="15" font-weight="800">OR FEED THE DEER.</text></svg></div>What does it tell visitors?`,
+                                    options: ['A. Visitors can give healthy snacks to the deer.', 'B. Wildflowers are free for visitors to take home.', 'C. Picking flowers and feeding animals are prohibited.', 'D. You must feed the deer before picking any flowers.'],
+                                    answer: 2, hint: 'Do not pick wildflowers or feed the deer = bị nghiêm cấm (prohibited).'
+                                },
+                                {
+                                    key: 'e2_q19', type: 'mcq', num: 19, tag: 'Ancient Temple',
+                                    prompt: `<div class="max-w-sm border-2 border-slate-900 rounded-lg overflow-hidden bg-white mb-2"><svg viewBox="0 0 360 130" class="w-full h-auto block"><rect width="360" height="30" fill="#1e3a8a"/><text x="180" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">TEMPLE VISITOR GUIDE</text><circle cx="52" cy="80" r="26" fill="none" stroke="#dc2626" stroke-width="4"/><polygon points="54,62 42,82 52,82 48,100 62,78 51,78" fill="#0f172a"/><line x1="34" y1="98" x2="70" y2="62" stroke="#dc2626" stroke-width="4"/><text x="96" y="70" fill="#0f172a" font-size="14" font-weight="800">NO FLASH PHOTOGRAPHY.</text><text x="96" y="94" fill="#475569" font-size="12" font-weight="700">TAKE OFF YOUR SHOES BEFORE ENTERING.</text></svg></div>What must visitors do?`,
+                                    options: ['A. Remove their shoes and avoid using camera flash.', 'B. Buy a photography ticket before taking off their shoes.', 'C. Leave their cameras inside the temple hall.', 'D. Wear special museum shoes while taking flash photos.'],
+                                    answer: 0, hint: 'Take off shoes = remove shoes; No flash = avoid using camera flash.'
+                                }
+                            ]
+                        },
+                        {
+                            title: '5B. Đọc điền khuyết — Lifestyles (Câu 20–24)',
+                            text: "Today, technology has changed our lifestyles in many ways. Many students now <strong>(20)</strong> ______ online classes from home instead of travelling to extra centres every evening. This modern habit saves time and allows learners to review recorded lessons whenever they need. <strong>(21)</strong> ______, spending too many hours in front of a screen can affect teenagers' eyesight and sleep quality. To maintain a healthy lifestyle, doctors advise young people to spend <strong>(22)</strong> ______ time outdoors every day. For example, cycling in the park or playing badminton with friends helps reduce stress effectively. Furthermore, eating balanced meals with plenty of fresh vegetables is essential. If teenagers balance their digital study <strong>(23)</strong> ______ physical exercise, they will feel much happier and perform <strong>(24)</strong> ______ at school.",
+                            questions: [
+                                { key: 'e2_q20', type: 'mcq', num: 20, prompt: 'Blank (20):', options: ['A. attend', 'B. make', 'C. go', 'D. stay'], answer: 0, hint: 'attend online classes (tham dự lớp học trực tuyến).' },
+                                { key: 'e2_q21', type: 'mcq', num: 21, prompt: 'Blank (21):', options: ['A. Therefore', 'B. However', 'C. Although', 'D. Because'], answer: 1, hint: 'Đầu câu trước dấu phẩy, nghĩa tương phản → <strong>However</strong>.' },
+                                { key: 'e2_q22', type: 'mcq', num: 22, prompt: 'Blank (22):', options: ['A. many', 'B. a few', 'C. some', 'D. an'], answer: 2, hint: 'time không đếm được → <strong>some</strong>.' },
+                                { key: 'e2_q23', type: 'mcq', num: 23, prompt: 'Blank (23):', options: ['A. from', 'B. with', 'C. for', 'D. at'], answer: 1, hint: 'balance A with B (cân bằng A với B).' },
+                                { key: 'e2_q24', type: 'mcq', num: 24, prompt: 'Blank (24):', options: ['A. good', 'B. well', 'C. better', 'D. best'], answer: 2, hint: 'Song song với "happier" → so sánh hơn của well là <strong>better</strong>.' }
+                            ]
+                        },
+                        {
+                            title: '5C. Đọc hiểu — Văn hóa người Thái (Câu 25–28)',
+                            text: "The Thai are one of the largest ethnic minority groups in Viet Nam, living mainly in the northwestern provinces such as Son La, Dien Bien, and Lai Chau. They are well known for their stilt houses, colourful hand-woven brocade, and rich traditional culture. Among their most famous cultural treasures is <em>Xoe</em> dance, which has been recognised by UNESCO as an Intangible Cultural Heritage of Humanity. Usually, <em>Xoe</em> dancing takes place during village festivals, weddings, and New Year celebrations. Men and women, young and old, hold hands to form a large circle around a warm fire or a pole decorated with paper flowers. Moving gracefully to the rhythm of drums and gongs, the dancers express <strong>unity</strong>, joy, and hospitality. In spring, when white <em>ban</em> flowers bloom across the mountains, the Thai also celebrate the Ban Flower Festival. During this event, villagers offer flowers to their ancestors, play traditional folk games like throwing <em>con</em>, and welcome guests with bamboo-tube rice. If visitors join the circle dance, they will immediately feel the warmth of the mountain community.",
+                            questions: [
+                                { key: 'e2_q25', type: 'mcq', num: 25, prompt: 'What is the passage mainly about?', options: ['A. How the Thai people build their traditional stilt houses.', 'B. The colourful brocade weaving of northern ethnic groups.', 'C. The Xoe dance and Ban Flower Festival in Thai culture.', 'D. Why UNESCO protects folk games in northwestern Viet Nam.'], answer: 2, hint: 'Trọng tâm 2 đoạn là điệu múa Xòe và Lễ hội Hoa Ban của người Thái.' },
+                                { key: 'e2_q26', type: 'mcq', num: 26, prompt: 'When do the Thai people usually perform Xoe dance?', options: ['A. Only when visitors arrive in Lai Chau.', 'B. At village festivals, weddings, and New Year celebrations.', 'C. Every evening before cooking bamboo-tube rice.', 'D. Exclusively during autumn harvest ceremonies.'], answer: 1, hint: 'Đoạn 2: "during village festivals, weddings, and New Year celebrations."' },
+                                { key: 'e2_q27', type: 'mcq', num: 27, prompt: 'The word "unity" in paragraph 2 is closest in meaning to ______.', options: ['A. coming together as a close group', 'B. competing in traditional games', 'C. travelling across high mountains', 'D. decorating houses with paper'], answer: 0, hint: 'unity = sự đoàn kết, gắn bó.' },
+                                { key: 'e2_q28', type: 'mcq', num: 28, prompt: 'Which of the following is NOT mentioned as an activity during the Ban Flower Festival?', options: ['A. Offering flowers to ancestors', 'B. Playing traditional folk games like throwing con', 'C. Welcoming guests with bamboo-tube rice', 'D. Holding boat races on the river'], answer: 3, hint: 'Đua thuyền trên sông (D) không được nhắc đến trong bài.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'e2_p6', tabLabel: '6. Writing (12)', title: 'Part 6. Writing — Tự luận chấm thông minh (12 câu — 3,00 điểm)',
+                    questions: [
+                        { key: 'e2_q29', type: 'text', num: 29, prompt: 'Farmers in the countryside usually get up ______ (<strong>early</strong>) than city dwellers.', answers: ['earlier'], hint: 'early → earlier.' },
+                        { key: 'e2_q30', type: 'text', num: 30, prompt: 'Now that our village has a new bridge, people can travel ______ (<strong>conveniently</strong>) than before.', answers: ['more conveniently'], hint: 'Trạng từ dài đuôi -ly → more conveniently.' },
+                        { key: 'e2_q31', type: 'text', num: 31, prompt: 'Lan wanted to join the school arts and crafts club; ______, she had to attend her music class on Saturdays. (and/but/or/so/however/therefore)', answers: ['however'], hint: 'Sau ";" và trước ",", nghĩa tương phản → however.' },
+                        { key: 'e2_q32', type: 'text', num: 32, prompt: 'It rained heavily all afternoon, ______ the outdoor village fair was cancelled. (and/but/or/so/however/therefore)', answers: ['so'], hint: 'Sau ",", chỉ kết quả → so.' },
+                        { key: 'e2_q33', type: 'text', num: 33, prompt: 'Đặt câu hỏi: The Tay people live mainly <u class="pron-u">in the northern mountainous provinces</u>.', answers: ['Where do the Tay people live mainly?', 'Where do the Tay people mainly live?'], hint: 'Where do the Tay people mainly live?' },
+                        { key: 'e2_q34', type: 'text', num: 34, prompt: 'Đặt câu hỏi: Teenagers should spend <u class="pron-u">about 30 minutes a day</u> doing physical exercise.', answers: ['How much time should teenagers spend doing physical exercise?', 'How long should teenagers spend doing physical exercise?'], hint: 'How much time / How long should teenagers spend...?' },
+                        { key: 'e2_q35', type: 'text', num: 35, prompt: 'Đặt câu hỏi: They celebrate the Mid-Autumn Festival <u class="pron-u">to express their love for children</u>.', answers: ['Why do they celebrate the Mid-Autumn Festival?', 'What do they celebrate the Mid-Autumn Festival for?'], hint: 'Why do they celebrate the Mid-Autumn Festival?' },
+                        { key: 'e2_q36', type: 'text', num: 36, prompt: 'Viết lại: Mai drives more carefully than her brother. → Her brother drives ...', answers: ['Her brother drives less carefully than Mai.', 'Her brother drives less carefully than Mai does.', 'Her brother drives more carelessly than Mai.', 'Her brother drives more carelessly than Mai does.', 'less carefully than Mai', 'less carefully than Mai does', 'more carelessly than Mai', 'more carelessly than Mai does'], hint: 'Her brother drives less carefully than Mai. (hoặc more carelessly than Mai).' },
+                        { key: 'e2_q37', type: 'text', num: 37, prompt: 'Dùng <strong>however</strong>: The mountain road is very steep, but many tourists still enjoy cycling there.', answers: ['The mountain road is very steep; however, many tourists still enjoy cycling there.', 'The mountain road is very steep. However, many tourists still enjoy cycling there.'], hint: 'Thay ", but" bằng "; however," hoặc ". However,".' },
+                        { key: 'e2_q38', type: 'text', num: 38, prompt: "Bắt đầu bằng <strong>If</strong>: Study hard, or you won't pass the entrance exam.", answers: ["If you don't study hard, you won't pass the entrance exam.", "If you do not study hard, you won't pass the entrance exam.", 'If you study hard, you will pass the entrance exam.', "If you study hard, you'll pass the entrance exam."], hint: "If you don't study hard, you won't pass the entrance exam." },
+                        { key: 'e2_q39', type: 'text', num: 39, prompt: "Bắt đầu bằng <strong>Unless</strong>: If we don't protect local traditions, young people will forget them.", answers: ['Unless we protect local traditions, young people will forget them.'], hint: "Unless = If ... not → Unless we protect local traditions..." },
+                        { key: 'e2_q40', type: 'text', num: 40, prompt: 'Bắt đầu bằng <strong>If</strong>: Unless Nam stops playing video games late at night, he will feel tired in class.', answers: ["If Nam doesn't stop playing video games late at night, he will feel tired in class.", "If Nam does not stop playing video games late at night, he will feel tired in class."], hint: "If Nam doesn't stop playing video games late at night, he will feel tired in class." }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    // =========================================================================
+    // INDEX DASHBOARD VIEW (2 Groups: 5 Topics + 2 Mock Exams)
+    // =========================================================================
+    function renderCardHtml(m) {
+        const s = getModuleStats(m);
+        const btnLabel = m.isExam ? 'Vào làm đề thi thử' : 'Vào học ngay';
+        const scoreTag = m.isExam ? ` • ${(s.correct * 0.25).toFixed(2)}/10đ` : '';
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl ${m.badgeBg} flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid ${m.icon}"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.isExam ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-slate-100 text-slate-700'}">${s.total} câu</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-4 group-hover:text-brand-600 transition-colors">${m.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${m.subtitle}</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100">
+                    <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                        <span>Đã làm: ${s.answered}/${s.total}${scoreTag}</span>
+                        <span>${s.percent}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+                        <div class="h-full ${m.accentBg} rounded-full transition-all duration-300" style="width:${s.percent}%"></div>
+                    </div>
+                    <button onclick="navigateTo('${m.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2">
+                        ${btnLabel} <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderIndexView() {
+        const g = getGlobalStats();
+        const topicModules = MODULES.filter(m => !m.isExam);
+        const examModules = MODULES.filter(m => m.isExam);
+
+        return `
+            <div class="space-y-8">
+                <!-- Hero Banner -->
+                <div class="rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-500 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold mb-3">
+                            <i class="fa-solid fa-sparkles"></i> Global Success (Unit 1–6) • 5 Chuyên đề + 2 Đề thi thử
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                            ÔN TẬP &amp; THI THỬ CUỐI HỌC KỲ I – TIẾNG ANH 8
+                        </h1>
+                        <p class="mt-2.5 text-sm sm:text-base text-indigo-100 leading-relaxed">
+                            Cổng thông tin ôn tập tương tác tích hợp lý thuyết tóm tắt, 2 bộ đề thi thử chuẩn ma trận có đồng hồ bấm giờ, chấm điểm tự động và hướng dẫn giải chi tiết bằng tiếng Việt.
+                        </p>
+                    </div>
+                    <!-- Global Summary Bar -->
+                    <div class="relative z-10 mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5">
+                            <div class="text-xs text-indigo-100 font-medium">Chuyên đề &amp; Đề</div>
+                            <div class="text-2xl font-extrabold">5 + 2</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5">
+                            <div class="text-xs text-indigo-100 font-medium">Tổng số câu</div>
+                            <div class="text-2xl font-extrabold">${g.total}</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5">
+                            <div class="text-xs text-indigo-100 font-medium">Số câu đúng</div>
+                            <div class="text-2xl font-extrabold text-emerald-300">${g.correct}</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5">
+                            <div class="text-xs text-indigo-100 font-medium">Tiến độ chung</div>
+                            <div class="text-2xl font-extrabold">${g.percent}%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 1: 5 Topics -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-brand-600"></i> 1. Nhóm 5 Chuyên đề Ôn tập
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${topicModules.map(renderCardHtml).join('')}
+                    </div>
+                </div>
+
+                <!-- Group 2: 2 Mock Exams -->
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-award text-teal-600"></i> 2. Nhóm 2 Bộ Đề Thi Thử Chuẩn Ma Trận (Mới bổ sung)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        ${examModules.map(renderCardHtml).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // SUB-PAGE (MODULE OR EXAM) VIEW
+    // =========================================================================
+    function formatTimer(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+    }
+
+    function toggleExamTimer(examId) {
+        if (runningTimerId === examId) {
+            clearInterval(activeTimerInterval);
+            activeTimerInterval = null;
+            runningTimerId = null;
+            renderApp();
+            return;
+        }
+        if (activeTimerInterval) clearInterval(activeTimerInterval);
+        runningTimerId = examId;
+        activeTimerInterval = setInterval(() => {
+            if ((state.timers[examId] || 0) > 0) {
+                state.timers[examId] -= 1;
+                const el = document.getElementById('exam-timer-val');
+                if (el) el.textContent = formatTimer(state.timers[examId]);
+                if (state.timers[examId] % 10 === 0) saveState();
+            } else {
+                clearInterval(activeTimerInterval);
+                activeTimerInterval = null;
+                runningTimerId = null;
+                submitExam(examId);
+            }
+        }, 1000);
+        renderApp();
+    }
+
+    function resetExamTimer(examId) {
+        const mod = MODULES.find(m => m.id === examId);
+        if (!mod) return;
+        if (runningTimerId === examId) {
+            clearInterval(activeTimerInterval);
+            activeTimerInterval = null;
+            runningTimerId = null;
+        }
+        state.timers[examId] = mod.durationSec || 2700;
+        saveState();
+        renderApp();
+    }
+
+    function submitExam(examId) {
+        state.submittedExams[examId] = true;
+        if (runningTimerId === examId) {
+            clearInterval(activeTimerInterval);
+            activeTimerInterval = null;
+            runningTimerId = null;
+        }
+        saveState();
+        renderApp();
+        showToast('Đã nộp bài và chấm điểm!');
+    }
+
+    function exportExamReport(examId) {
+        const mod = MODULES.find(m => m.id === examId);
+        if (!mod) return;
+        const qs = getModuleQuestions(mod);
+        let correct = 0;
+        const lines = [
+            `BÁO CÁO KẾT QUẢ: ${mod.title.toUpperCase()}`,
+            `=============================================`,
+            ''
+        ];
+        qs.forEach(q => {
+            const st = state.status[q.key];
+            const ans = state.answers[q.key] !== undefined ? state.answers[q.key] : 'Chưa trả lời';
+            const ok = st === 'correct';
+            if (ok) correct++;
+            lines.push(`Câu ${String(q.num).padStart(2, '0')}: Trả lời [${ans}] -> ${ok ? 'ĐÚNG' : 'CHƯA ĐÚNG'}`);
+        });
+        lines.splice(2, 0, `Tổng điểm: ${(correct * 0.25).toFixed(2)} / 10 (${correct}/${qs.length} câu đúng)`);
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ket-qua-${examId}-tieng-anh-8.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function renderModuleView(mod) {
+        const s = getModuleStats(mod);
+        const allOpen = !!state.allHintsOpen[mod.id];
+        const isRunning = runningTimerId === mod.id;
+        const timerVal = state.timers[mod.id] !== undefined ? state.timers[mod.id] : (mod.durationSec || 2700);
+        const score10 = (s.correct * 0.25).toFixed(2);
+
+        const subTabsHtml = mod.sections.length > 1 ? `
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setSubTab('ALL')" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${state.subTab === 'ALL' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                    Tất cả (${s.total})
+                </button>
+                ${mod.sections.map(sec => `
+                    <button onclick="setSubTab('${sec.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${state.subTab === sec.id ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                        ${sec.tabLabel}
+                    </button>
+                `).join('')}
+            </div>
+        ` : '';
+
+        const examToolbar = mod.isExam ? `
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl text-sm font-bold font-mono">
+                        <i class="fa-regular fa-clock text-amber-400"></i>
+                        <span id="exam-timer-val">${formatTimer(timerVal)}</span>
+                    </div>
+                    <button onclick="toggleExamTimer('${mod.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid ${isRunning ? 'fa-pause' : 'fa-play'} mr-1"></i> ${isRunning ? 'Tạm dừng' : 'Bắt đầu bấm giờ'}
+                    </button>
+                    <button onclick="resetExamTimer('${mod.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs sm:text-sm font-semibold transition-colors">
+                        Đặt lại giờ
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="submitExam('${mod.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition-colors">
+                        <i class="fa-solid fa-check-double mr-1"></i> Nộp bài (${score10}/10đ)
+                    </button>
+                    <button onclick="exportExamReport('${mod.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-download mr-1"></i> Tải .txt
+                    </button>
+                    <button onclick="toggleAllHints('${mod.id}')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid ${allOpen ? 'fa-eye-slash' : 'fa-lightbulb'} mr-1"></i> ${allOpen ? 'Ẩn giải thích' : 'Mở tất cả giải thích'}
+                    </button>
+                    <button onclick="openResetModal('${mod.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+        ` : `
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100">
+                <div class="inline-flex p-1 bg-slate-100 rounded-xl">
+                    <button onclick="setSubMode('theory')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${state.subMode === 'theory' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                        📚 Lý thuyết tóm tắt
+                    </button>
+                    <button onclick="setSubMode('practice')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${state.subMode === 'practice' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                        ✏️ Bài tập tương tác
+                    </button>
+                </div>
+
+                ${state.subMode === 'practice' ? `
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleAllHints('${mod.id}')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid ${allOpen ? 'fa-eye-slash' : 'fa-lightbulb'} mr-1"></i> ${allOpen ? 'Ẩn tất cả giải thích' : 'Hiện tất cả giải thích'}
+                    </button>
+                    <button onclick="openResetModal('${mod.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại
+                    </button>
+                </div>` : ''}
+            </div>
+        `;
+
+        return `
+            <div class="space-y-6">
+                <!-- Back Button & Title Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div>
+                            <button onclick="navigateTo('index')" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-800 mb-2">
+                                <i class="fa-solid fa-arrow-left"></i> Quay lại Trang chủ (Index)
+                            </button>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl ${mod.badgeBg} flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid ${mod.icon}"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-xl font-extrabold text-slate-900">${mod.title}</h1>
+                                    <p class="text-xs text-slate-500">${mod.subtitle}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-4 shrink-0">
+                            <div>
+                                <div class="text-[11px] uppercase font-semibold text-slate-500">${mod.isExam ? 'Điểm quy đổi' : 'Điểm số'}</div>
+                                <div class="text-lg font-extrabold text-brand-600 leading-tight">${mod.isExam ? `${score10}<span class="text-slate-400 text-sm">/10</span>` : `${s.correct}<span class="text-slate-400 text-sm">/${s.total}</span>`}</div>
+                            </div>
+                            <div class="h-8 w-px bg-slate-200"></div>
+                            <div class="w-28">
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1"><span>Tiến độ</span><span>${s.percent}%</span></div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full ${mod.accentBg} rounded-full" style="width:${s.percent}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${examToolbar}
+                </div>
+
+                ${(!mod.isExam && state.subMode === 'theory') ? mod.theoryHtml : `
+                    ${subTabsHtml}
+                    <div class="space-y-6">
+                        ${renderModuleSections(mod)}
+                    </div>
+                `}
+            </div>
+        `;
+    }
+
+    function renderModuleSections(mod) {
+        const secs = state.subTab === 'ALL' ? mod.sections : mod.sections.filter(s => s.id === state.subTab);
+        return secs.map(sec => {
+            let inner = '';
+            if (sec.questions) {
+                inner += `<div class="space-y-3">${sec.questions.map(q => renderQuestionCard(q)).join('')}</div>`;
+            }
+            if (sec.passages) {
+                inner += sec.passages.map(p => `
+                    <div class="space-y-3 mt-4">
+                        <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
+                            <h4 class="font-bold text-emerald-800 text-sm sm:text-base mb-2">${p.title}</h4>
+                            ${p.text ? `<p class="text-sm text-slate-700 leading-relaxed bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">${p.text}</p>` : ''}
+                        </div>
+                        <div class="space-y-3">${p.questions.map(q => renderQuestionCard(q)).join('')}</div>
+                    </div>
+                `).join('');
+            }
+            return `
+                <section class="space-y-3">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 pt-2">
+                        <span class="w-1.5 h-5 bg-brand-600 rounded-full"></span> ${sec.title}
+                    </h2>
+                    ${inner}
+                </section>
+            `;
+        }).join('');
+    }
+
+    function renderQuestionCard(q) {
+        const st = state.status[q.key];
+        const saved = state.answers[q.key] || '';
+        const hintOpen = !!state.hintsOpen[q.key];
+
+        let borderCls = 'border-slate-200';
+        if (st === 'correct') borderCls = 'border-emerald-300 ring-1 ring-emerald-200';
+        if (st === 'incorrect') borderCls = 'border-rose-300 ring-1 ring-rose-200';
+
+        let bodyHtml = '';
+        if (q.type === 'mcq') {
+            bodyHtml = `
+                <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+                    ${q.options.map((opt, idx) => {
+                        let optCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-brand-50 hover:border-brand-300';
+                        if (st) {
+                            if (idx === q.answer) optCls = 'opt-correct font-semibold';
+                            else if (String(idx) === String(saved) && st === 'incorrect') optCls = 'opt-incorrect';
+                        }
+                        return `
+                            <button onclick="selectMCQ('${q.key}', ${idx}, ${q.answer})" class="text-left px-4 py-2.5 rounded-xl border text-sm transition-all ${optCls}">
+                                ${opt}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        } else {
+            bodyHtml = `
+                <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                    <input
+                        type="text"
+                        id="input-${q.key}"
+                        value="${escapeHtml(saved)}"
+                        oninput="state.answers['${q.key}'] = this.value; saveState();"
+                        onkeydown="if(event.key==='Enter'){checkText('${q.key}');}"
+                        placeholder="Nhập câu trả lời của bạn..."
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm font-medium transition-all ${st === 'correct' ? 'input-correct' : st === 'incorrect' ? 'input-incorrect' : ''}"
+                    />
+                    <button onclick="checkText('${q.key}')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors shrink-0">
+                        <i class="fa-solid fa-check mr-1"></i> Kiểm tra
+                    </button>
+                </div>
+            `;
+        }
+
+        const badgeHtml = st === 'correct'
+            ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-circle-check mr-1"></i>Chính xác</span>`
+            : st === 'incorrect'
+            ? `<span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-circle-xmark mr-1"></i>Chưa đúng</span>`
+            : '';
+
+        const answerDisplay = q.type === 'mcq' ? q.options[q.answer].replace(/<[^>]*>/g, '') : q.answers.join(' / ');
+
+        return `
+            <div class="bg-white rounded-2xl border ${borderCls} p-4 sm:p-5 shadow-sm transition-all">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center mt-0.5">${q.num}</span>
+                        <div>
+                            ${q.tag ? `<span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded mb-1">${q.tag}</span>` : ''}
+                            <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${q.prompt}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pl-9">
+                    ${bodyHtml}
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="toggleHint('${q.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-lightbulb"></i> ${hintOpen ? 'Ẩn hướng dẫn' : 'Hướng dẫn giải'}
+                        </button>
+                        <div>${badgeHtml}</div>
+                    </div>
+                    ${hintOpen ? `
+                        <div class="mt-3 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-sm space-y-1.5">
+                            <div><strong class="text-amber-800">Đáp án đúng:</strong> <span class="font-bold text-emerald-700">${answerDisplay}</span></div>
+                            <div class="text-slate-700 leading-relaxed"><strong class="text-amber-800">Giải thích:</strong> ${q.hint}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // INTERACTIONS
+    // =========================================================================
+    function setSubMode(mode) { state.subMode = mode; renderApp(); }
+    function setSubTab(tab) { state.subTab = tab; renderApp(); }
+
+    function findQuestionByKey(key) {
+        for (const m of MODULES) {
+            const qs = getModuleQuestions(m);
+            const f = qs.find(q => q.key === key);
+            if (f) return f;
+        }
+        return null;
+    }
+
+    function selectMCQ(key, selectedIdx, correctIdx) {
+        state.answers[key] = String(selectedIdx);
+        const isCorrect = selectedIdx === correctIdx;
+        state.status[key] = isCorrect ? 'correct' : 'incorrect';
+        if (!isCorrect) state.hintsOpen[key] = true; // Auto-open hint on wrong answer
+        saveState();
+        renderApp();
+    }
+
+    function checkText(key) {
+        const q = findQuestionByKey(key);
+        if (!q) return;
+        const el = document.getElementById(`input-${key}`);
+        const val = el ? el.value : (state.answers[key] || '');
+        state.answers[key] = val;
+        const isCorrect = checkTextAnswer(val, q.answers);
+        state.status[key] = isCorrect ? 'correct' : 'incorrect';
+        if (!isCorrect) state.hintsOpen[key] = true;
+        saveState();
+        renderApp();
+    }
+
+    function toggleHint(key) {
+        state.hintsOpen[key] = !state.hintsOpen[key];
+        renderApp();
+    }
+
+    function toggleAllHints(modId) {
+        const mod = MODULES.find(m => m.id === modId);
+        if (!mod) return;
+        const next = !state.allHintsOpen[modId];
+        state.allHintsOpen[modId] = next;
+        getModuleQuestions(mod).forEach(q => { state.hintsOpen[q.key] = next; });
+        renderApp();
+    }
+
+    // Reset Modal Logic
+    let pendingResetScope = null;
+    function openResetModal(scope) {
+        pendingResetScope = scope;
+        document.getElementById('resetModalTitle').textContent = scope === 'all' ? 'Xóa toàn bộ tiến độ?' : 'Làm lại chuyên đề này?';
+        document.getElementById('resetModal').classList.remove('hidden');
+        document.getElementById('resetModal').classList.add('flex');
+    }
+    function closeResetModal() {
+        document.getElementById('resetModal').classList.add('hidden');
+        document.getElementById('resetModal').classList.remove('flex');
+    }
+    function confirmReset() {
+        if (pendingResetScope === 'all') {
+            state.answers = {};
+            state.status = {};
+            state.hintsOpen = {};
+            state.allHintsOpen = {};
+            showToast('Đã xóa toàn bộ tiến độ!');
+        } else {
+            const mod = MODULES.find(m => m.id === pendingResetScope);
+            if (mod) {
+                getModuleQuestions(mod).forEach(q => {
+                    delete state.answers[q.key];
+                    delete state.status[q.key];
+                    delete state.hintsOpen[q.key];
+                });
+                state.allHintsOpen[mod.id] = false;
+                showToast(`Đã làm mới chuyên đề ${mod.shortTitle}!`);
+            }
+        }
+        saveState();
+        closeResetModal();
+        renderApp();
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        t.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    function escapeHtml(text) {
+        return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getModuleQuestions(mod) {
+        const list = [];
+        (mod.sections || []).forEach(sec => {
+            if (Array.isArray(sec.questions)) list.push(...sec.questions);
+            if (Array.isArray(sec.passages)) {
+                sec.passages.forEach(p => {
+                    if (Array.isArray(p.questions)) list.push(...p.questions);
+                });
+            }
+        });
+        return list;
+    }
+
+    function getModuleStats(mod) {
+        const qs = getModuleQuestions(mod);
+        const total = qs.length;
+        let answered = 0;
+        let correct = 0;
+        qs.forEach(q => {
+            const st = state.status[q.key];
+            if (st === 'correct' || st === 'incorrect') answered++;
+            if (st === 'correct') correct++;
+        });
+        const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+        return { total, answered, correct, percent };
+    }
+
+    function getGlobalStats() {
+        let total = 0;
+        let answered = 0;
+        let correct = 0;
+        MODULES.forEach(m => {
+            const s = getModuleStats(m);
+            total += s.total;
+            answered += s.answered;
+            correct += s.correct;
+        });
+        const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+        return { total, answered, correct, percent };
+    }
+
+    function renderDesktopNav() {
+        const nav = document.getElementById('desktopNav');
+        if (!nav) return;
+        nav.innerHTML = MODULES.map(m => {
+            const active = state.view === m.id;
+            return `
+                <button onclick="navigateTo('${m.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${active ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+                    ${m.shortTitle}
+                </button>
+            `;
+        }).join('');
+    }
+
+    function updateHeaderStats() {
+        const g = getGlobalStats();
+        const cEl = document.getElementById('headerCorrect');
+        const tEl = document.getElementById('headerTotal');
+        if (cEl) cEl.textContent = g.correct;
+        if (tEl) tEl.textContent = g.total;
+    }
+
+    function navigateTo(view) {
+        state.view = view;
+        state.subTab = 'ALL';
+        const mod = MODULES.find(m => m.id === view);
+        if (mod && !mod.isExam) {
+            state.subMode = 'theory';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderApp();
+    }
+
+    function renderApp() {
+        renderDesktopNav();
+        updateHeaderStats();
+        const root = document.getElementById('appRoot');
+        if (!root) return;
+        if (state.view === 'index') {
+            root.innerHTML = renderIndexView();
+            return;
+        }
+        const mod = MODULES.find(m => m.id === state.view);
+        root.innerHTML = mod ? renderModuleView(mod) : renderIndexView();
+    }
+
+    // Boot
+    loadState();
+    renderApp();
+    </script>
+</body>
+</html>
